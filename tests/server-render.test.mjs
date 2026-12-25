@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { core, renderHome, renderDirectory, renderProfileBody, fill } from "../api/_lib/pages.mjs";
 import { normalizeSchool, renderProfilePage } from "../api/_lib/school-page.mjs";
+import schoolLife from "../assets/school-life.js";
 import schoolPage from "../api/school-page.mjs";
 import directoryPage from "../api/directory-page.mjs";
 import homePage from "../api/home-page.mjs";
@@ -276,4 +277,37 @@ test("write-review: the form opens without signing in, and never names a school 
   // Sign-in is asked for in one place only (goToSignIn), which saves the draft first.
   assert.equal((html.match(/location\.href = `signin/g) || []).length, 1);
   assert.match(html, /const goToSignIn = \(\) => \{\s*if \(!saveDraft\(\)\)/);
+});
+
+// ---------- School Life Snapshot ----------
+test("school life: every answer has a source, and nothing is scored", () => {
+  const keys = schoolLife.FIELDS.map((f) => f.key);
+  for (const [id, life] of Object.entries(schoolLife.DATA)) {
+    assert.match(life.checked, /^\d{4}-\d{2}-\d{2}$/, id);
+    for (const [key, a] of Object.entries(life)) {
+      if (key === "checked" || key === "confirmedBySchool") continue;
+      assert.ok(keys.includes(key), `${id}: unknown field ${key}`);
+      assert.ok(a.answer && !a.answer.endsWith("."), `${id}.${key}`);
+      assert.ok(a.source.text, `${id}.${key} source`);
+      assert.match(a.source.url, /^https:\/\//, `${id}.${key} url`);
+    }
+  }
+});
+
+test("school life: shown for a pilot school with gaps marked, absent for others", () => {
+  const page = (id) => renderProfileBody(T.school, SCHOOLS.find((s) => s.id === id), { reviews: [], all: SCHOOLS });
+  const afa = page("al-furqan-academy");
+  assert.match(afa, /<h2>School Life Snapshot<\/h2>/);
+  assert.equal((afa.match(/class="life-row/g) || []).length, 7);
+  assert.equal((afa.match(/<strong>Not yet confirmed<\/strong>/g) || []).length, 3); // prayer, Ramadan, food
+  assert.match(afa, /Published by the school/);
+  assert.doesNotMatch(afa, /Confirmed by the school/);
+  assert.doesNotMatch(page("my-academy"), /School Life Snapshot<\/h2>/);
+});
+
+test("school life: compare rows appear only when a compared school has a Snapshot", () => {
+  assert.deepEqual(schoolLife.compareRows(["my-academy"]), []);
+  const rows = schoolLife.compareRows(["al-furqan-academy", "bayaan-academy"]);
+  assert.equal(rows.length, 7);
+  assert.equal(rows[0][1][0], "Not yet confirmed");
 });

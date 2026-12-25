@@ -217,6 +217,23 @@
       gap: 16px;
     }
 
+    /* School Life Snapshot */
+    .life-lede { margin: 0 0 12px; color: var(--ink-soft); }
+    .life-key { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+    .life-key span { display: inline-flex; align-items: center; gap: 8px; }
+    .life-mark { flex: none; color: var(--muted); }
+    .life-known .life-mark, .life-row:not(.life-row--unknown) .life-mark { color: var(--primary); }
+    .life-list { margin: 14px 0 16px; border-top: 1px solid var(--line-strong); }
+    .life-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 20px; padding: 16px 0; border-bottom: 1px solid var(--line-strong); }
+    .life-row dt { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
+    .life-row dd { margin: 0; display: flex; gap: 12px; }
+    .life-row dd p { margin: 0; }
+    .life-row strong { font-weight: 600; }
+    .life-row strong::after { content: "."; }
+    .life-row--unknown dd { color: var(--muted); }
+    .life-source { margin-top: 4px !important; font-size: 0.88rem; }
+    .life-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 16px; font-size: 0.95rem; }
+
     /* About this listing: ownership, sources and accreditation kept apart */
     .listing-info__block { padding: 14px 0; border-top: 1px solid var(--line); }
     .listing-info__block:first-of-type { border-top: 0; padding-top: 4px; }
@@ -278,6 +295,7 @@
     }
     @media (max-width: 600px) {
       .facts-grid { grid-template-columns: 1fr; }
+      .life-row { grid-template-columns: 1fr; }
       .similar-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -367,6 +385,9 @@
           <h3>At a glance</h3>
           <div class="facts-grid" id="schoolFacts"><!--ssr:facts--><!--/ssr:facts--></div>
         </section>
+
+        <!-- School Life Snapshot (assets/school-life.js); empty for schools without one. -->
+        <!--ssr:schoolLife--><!--/ssr:schoolLife-->
 
         <!-- Three separate questions, answered separately: who manages the
              listing, where its facts come from, and accreditation. -->

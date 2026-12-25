@@ -1,5 +1,12 @@
 # Changelog
 
+## Preview — School Life Snapshot, five pilot schools (`feat/school-life-snapshot`)
+
+### Added
+- School profiles: a "School Life Snapshot" section (daily prayer, Quran and hifz, Arabic, Ramadan, Eid, halal food, uniform). Each answer links to where the school publishes it; anything not found says "Not yet confirmed". No scores.
+- Compare page: the same seven rows when a compared school has a Snapshot.
+- Data and rules live in `assets/school-life.js`. Pilot: Al-Furqan, Bayaan, Brighter Horizons, Noor-Ul-Iman, Granada. No database changes.
+
 ## 2026-12-24 — "Paid memberships are coming soon" becomes "Everything here is free for schools"
 
 ### Changed

@@ -28,6 +28,9 @@
     /* Logo covers (schools.photos[0].logo): show the whole image on white, never cropped */
     .compare-photo.is-logo { background: #fff; border: 1px solid var(--line); }
     .compare-photo.is-logo img { object-fit: contain; padding: 10px; box-sizing: border-box; }
+    .compare-group { padding: 28px 12px 8px; }
+    .compare-group h3 { margin: 0 0 4px; }
+    .compare-group p { margin: 0; }
     .compare-row { border-bottom: 1px solid var(--line); }
     .compare-cell { padding: 14px 12px; overflow-wrap: anywhere; }
     .compare-cell--label { font-weight: 600; color: var(--ink-soft); }
@@ -81,6 +84,7 @@
 
 <div id="site-footer"></div>
 <script src="assets/main.js?v=f3978bfb40"></script>
+<script src="assets/school-life.js?v=7db18f39ff"></script>
 <script type="module">
   import { getSchools, schoolInitials, schoolPagePath, schoolStatus, accreditationText } from './assets/schools-data.js?v=dec9593ff9';
 
@@ -136,6 +140,9 @@
       ['Enrollment', schools.map((school) => school.enrollment)],
     ].map(([label, values]) => row(label, values)).join('');
 
+    const lifeRows = window.ISR_SCHOOL_LIFE.compareRows(schools.map((school) => school.id));
+    const life = lifeRows.length ? `<div class="compare-group"><h3>School life</h3><p class="muted small">From what each school publishes. “Not yet confirmed” doesn't mean the school doesn't offer it. Sources are on each profile.</p></div>${lifeRows.map(([label, values]) => row(label, values)).join('')}` : '';
+
     content.innerHTML = `<div class="compare-actions">
         <div class="compare-add-school">
           <label for="compareAddSchool">Add a school</label>
@@ -155,7 +162,7 @@
         <div class="compare-table" style="--school-count:${columnCount}">
           <div class="compare-header">
             <div></div>${headers}
-          </div>${rows}
+          </div>${rows}${life}
         </div>
       </div>`;
 

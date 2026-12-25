@@ -11,6 +11,7 @@
 // with a retry, and "Browse by state" keeps the state list baked in at build time.
 import "../../assets/feature-flags.js";
 import core from "../../assets/school-core.js";
+import schoolLife from "../../assets/school-life.js";
 
 export { core };
 const SITE = "https://www.islamicschoolreview.com";
@@ -231,7 +232,7 @@ export function renderDirectory(template, data, search) {
 // all: every school (for "Similar schools"), or null.
 export function renderProfileBody(html, school, { reviews = null, all = null } = {}) {
   const parts = core.profileParts(school, { site: SITE, reviews });
-  html = fillAll(html, parts);
+  html = fillAll(html, { ...parts, schoolLife: schoolLife.sectionHtml(school) });
   const links = core.profileLinks(school, SITE);
   for (const id of ["schoolCorrectionLink", "schoolOutOfDateLink", "schoolEditLink"]) html = setHref(html, id, links.contact);
   for (const id of ["schoolReviewLink", "writeReviewBtn"]) html = setHref(html, id, links.review);
