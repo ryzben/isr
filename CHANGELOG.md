@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 — Database changes made by hand (old values kept here so they can be undone)
+
+School records in Supabase `public.schools`, old value → new value:
+- `bayaan-academy`: city Thonotosassa → Temple Terrace; address → 10917 N. 56th Street, Temple Terrace, FL 33617; phone → (813) 442-4539; grades K–11 → K–12 (also in the description).
+- `noor-ul-iman-school`: website niischool.org → https://www.nuischool.org
+- `brighter-horizons-academy`: website (empty) → https://www.bhaprep.org
+- `granada-islamic-school`: grades K–8 → PreK–12 (also in the description).
+- `al-arqam-islamic-school`: website https://alarqam.com (now a "domain for sale" page) → https://www.alarqamislamicschool.org (address and phone match).
+
+Jobs: 11 more openings in `public.job_posts`, read on each school's site the same day: Universal School (2), Legacy Learning Center (4), Noorwood Academy (5). To remove every job that we listed ourselves: `update public.job_posts set status = 'closed' where source_url is not null;`
+
 ## 2026-12-24 — Jobs listed from schools' own websites (`feat/jobs-sourced`)
 
 ### Added
