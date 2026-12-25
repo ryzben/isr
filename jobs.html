@@ -25,6 +25,7 @@
     .jb-job p { margin: 0; } .jb-facts { color: var(--ink-soft); margin-top: 6px !important; }
     .jb-job details { grid-column: 1 / -1; } .jb-job summary { cursor: pointer; color: var(--primary); font-weight: 600; padding: 8px 0; width: fit-content; }
     .jb-desc { white-space: pre-line; max-width: 72ch; overflow-wrap: anywhere; }
+    .jb-src { margin-top: 12px !important; max-width: 72ch; color: var(--muted); font-size: var(--fs-sm); }
     .jb-apply { text-align: right; } .jb-apply small { display: block; margin-top: 8px; color: var(--muted); }
     .jb-empty { max-width: 620px; padding: 24px 0; } .jb-empty h2 { margin: 0 0 10px; } .jb-empty p { margin: 0 0 22px; font-size: var(--fs-md); color: var(--ink-soft); }
     .jb-safe { margin: 32px 0 0; font-size: var(--fs-sm); color: var(--muted); max-width: 72ch; }
@@ -38,7 +39,7 @@
 <main id="main">
   <section class="jb-top">
     <div class="container">
-      <div><h1>Jobs at Islamic schools</h1><p>Schools post their open jobs here for free. You apply directly to the school.</p></div>
+      <div><h1>Jobs at Islamic schools</h1><p>Schools post their open jobs here for free. We also list openings from schools' own websites. You apply directly to the school.</p></div>
       <a class="btn btn--cta btn--lg" href="/post-a-job">Post a job</a>
     </div>
   </section>
@@ -55,7 +56,7 @@
       <p>Is your school hiring? Post the job for free. We check it, then it shows here and teachers apply to you directly.</p>
       <a class="btn btn--primary btn--lg" href="/post-a-job">Post the first job</a>
     </div>
-    <p class="jb-safe" id="safe" hidden>We check each post before it shows, but the school is responsible for the details. Never pay to apply for a job.</p>
+    <p class="jb-safe" id="safe" hidden>We check each post before it shows, but the school is responsible for the details. Never pay to apply for a job. If a job from your school should be changed or removed, <a href="/contact?topic=A%20specific%20school">tell us</a>.</p>
   </div>
 </main>
 
@@ -78,8 +79,8 @@
     <div><h2>${esc(job.title)}</h2>
       <p><a href="/schools/${encodeURIComponent(job.school_id)}">${esc(job.schools?.name)}</a>, ${esc(job.schools?.city)}, ${esc(job.schools?.state)}</p>
       <p class="jb-facts">${[job.category, job.hours, job.pay].filter(Boolean).map(esc).join(" · ")}</p></div>
-    <div class="jb-apply">${applyLink(job)}<small>Closes ${day(job.closes_on)}</small></div>
-    <details><summary>About this job</summary><p class="jb-desc">${esc(job.description)}</p></details></li>`;
+    <div class="jb-apply">${applyLink(job)}<small>${job.source_url ? `Checked ${day(job.checked_on)}` : `Closes ${day(job.closes_on)}`}</small></div>
+    <details><summary>About this job</summary><p class="jb-desc">${esc(job.description)}</p>${job.source_url ? `<p class="jb-src">We found this job on <a href="${esc(job.source_url)}" target="_blank" rel="noopener noreferrer">the school's own website</a>. The school did not send it to us. Check that page before you apply.</p>` : ""}</details></li>`;
 
   function show() {
     const q = $("q").value.trim().toLowerCase();
@@ -90,7 +91,7 @@
   }
   const options = (el, values) => [...new Set(values.filter(Boolean))].sort().forEach((v) => el.add(new Option(v, v)));
 
-  fetch(API + "job_posts?select=id,school_id,title,category,hours,pay,description,apply_to,closes_on,schools(name,city,state)&order=published_at.desc", { headers: HEADERS })
+  fetch(API + "job_posts?select=id,school_id,title,category,hours,pay,description,apply_to,closes_on,source_url,checked_on,schools(name,city,state)&order=published_at.desc", { headers: HEADERS })
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then((data) => {
       jobs = data;

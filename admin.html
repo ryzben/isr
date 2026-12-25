@@ -1031,11 +1031,11 @@
         const match = site && (from === site || from.endsWith('.' + site) || site.endsWith('.' + from));
         return `<div class="sub-card">
           <div class="sub-card__name">${e(j.title)}</div>
-          <div class="sub-card__meta">${e(j.schools?.name)} · ${e(j.schools?.city)}, ${e(j.schools?.state)} · ${e(j.category)} · ${e(j.hours)}${j.pay ? ' · ' + e(j.pay) : ''} · closes ${e(j.closes_on)}</div>
+          <div class="sub-card__meta">${e(j.schools?.name)} · ${e(j.schools?.city)}, ${e(j.schools?.state)} · ${e(j.category)} ${j.hours ? ' · ' + e(j.hours) : ''}${j.pay ? ' · ' + e(j.pay) : ''} · closes ${e(j.closes_on)}</div>
           <div class="sub-card__body" style="white-space:pre-line">${e(j.description)}</div>
           <div class="sub-card__contact">Apply: <strong>${e(j.apply_to)}</strong><br>
-            Sent by (private): <strong>${e(j.poster_name)}</strong> · <a href="mailto:${e(j.poster_email)}">${e(j.poster_email)}</a><br>
-            School website: ${site ? e(site) : 'not listed'} · <strong style="color:${match ? '#15803D' : '#B42318'}">${match ? 'Email matches the school website' : 'Email does NOT match the school website'}</strong></div>
+            ${j.source_url ? `Listed by us from <a href="${e(j.source_url)}" target="_blank" rel="noopener noreferrer">the school's website</a>, checked ${e(j.checked_on)}</div>` : `Sent by (private): <strong>${e(j.poster_name)}</strong> · <a href="mailto:${e(j.poster_email)}">${e(j.poster_email)}</a><br>
+            School website: ${site ? e(site) : 'not listed'} · <strong style="color:${match ? '#15803D' : '#B42318'}">${match ? 'Email matches the school website' : 'Email does NOT match the school website'}</strong></div>`}
           <div class="sub-card__actions">${buttons.map(([label, status, cls]) => `<button class="${cls}" onclick="setJob('${e(j.id)}','${status}',this)">${label}</button>`).join('')}</div>
         </div>`;
       };

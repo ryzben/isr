@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Jobs listed from schools' own websites (`feat/jobs-sourced`)
+
+### Added
+- Jobs can carry `source_url` and `checked_on` (migration 10). The page says where we found the job, the date we checked it, and that the school did not send it.
+- First 13 openings, read on each school's careers page on 2026-12-24: Granada (5), Brighter Horizons (4), Noor-Ul-Iman (4). Descriptions are our own words. They come down after 30 days unless checked again.
+
 ## 2026-12-24 — Jobs: schools post, teachers apply (`feat/jobs`)
 
 ### Added
