@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — "Paid memberships are coming soon" becomes "Everything here is free for schools"
+
+### Changed
+- `/membership`, the More menu (now "For schools") and Terms section 6 say that the site is free. The page address is unchanged.
+
 ## 2026-12-24 — Write a review without signing in first (`fix/review-before-sign-in`)
 
 ### Fixed
