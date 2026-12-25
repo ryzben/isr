@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — More menu and Resources page: only things that work (`fix/more-menu`)
+
+### Changed
+- More menu and phone menu: Compare schools, School visit checklist, Write a review. Removed: Jobs (coming soon), For schools (same as "Add or claim a school" in the header) and Community (opened Resources again). The `/jobs` and `/membership` addresses still work.
+- Footer: the "For educators" link to the unopened Jobs page is removed.
+- `/blog` (Resources): the parent guide plus three working tools. Removed the unpublished "coming soon" articles, a search box that did nothing and the email sign-up box (the footer has one).
+
 ## 2026-12-24 — School Life Snapshot, five pilot schools (`feat/school-life-snapshot`)
 
 ### Added

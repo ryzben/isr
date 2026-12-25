@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Guides &amp; stories — Islamic School Review</title>
-  <meta name="description" content="Practical guides, reported stories, and community voices from the world of Islamic education." />
+  <meta name="description" content="A free parent guide, a printable school visit checklist and side-by-side comparison of Islamic schools." />
   <link rel="canonical" href="https://www.islamicschoolreview.com/blog" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="theme-color" content="#0F5132" />
@@ -12,11 +12,11 @@
   <meta property="og:site_name" content="Islamic School Review" />
   <meta property="og:url" content="https://www.islamicschoolreview.com/blog" />
   <meta property="og:title" content="Guides &amp; stories — Islamic School Review" />
-  <meta property="og:description" content="Practical guides, reported stories, and community voices from the world of Islamic education." />
+  <meta property="og:description" content="A free parent guide, a printable school visit checklist and side-by-side comparison of Islamic schools." />
   <meta property="og:image" content="https://www.islamicschoolreview.com/assets/og-image.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Guides &amp; stories — Islamic School Review" />
-  <meta name="twitter:description" content="Practical guides, reported stories, and community voices from the world of Islamic education." />
+  <meta name="twitter:description" content="A free parent guide, a printable school visit checklist and side-by-side comparison of Islamic schools." />
   <meta name="twitter:image" content="https://www.islamicschoolreview.com/assets/og-image.svg" />
   <script type="application/ld+json">
   {
@@ -24,7 +24,7 @@
     "@type": "Blog",
     "name": "Islamic School Review — Guides &amp; stories",
     "url": "https://www.islamicschoolreview.com/blog",
-    "description": "Practical guides, reported stories, and community voices from the world of Islamic education.",
+    "description": "A free parent guide, a printable school visit checklist and side-by-side comparison of Islamic schools.",
     "publisher": {
       "@type": "Organization",
       "name": "Islamic School Review",
@@ -395,25 +395,28 @@
     @media (max-width: 600px) {
       .post-grid { grid-template-columns: 1fr; }
     }
+    .res-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 16px; padding-bottom: 72px; }
+    .res-tool { display: flex; flex-direction: column; padding: 28px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); color: var(--ink); text-decoration: none; }
+    .res-tool:hover { border-color: var(--primary); color: var(--ink); }
+    .res-tool h2 { margin: 0 0 8px; font-size: var(--fs-xl); }
+    .res-tool p { margin: 0 0 20px; color: var(--ink-soft); }
+    .res-tool span { margin-top: auto; color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 860px) { .res-tools { grid-template-columns: minmax(0, 1fr); padding-bottom: 48px; } }
   </style>
 </head>
 <body>
 
 <!-- ========== HEADER ========== -->
-<script src="assets/site-chrome.js?v=cb961dc062"></script>
+<script src="assets/site-chrome.js?v=13cf32125a"></script>
 
 <main id="main">
 
 <!-- ========== HERO ========== -->
 <section class="blog-hero">
   <div class="container">
-    <span class="eyebrow">Community &amp; guides</span>
-    <h1>Practical guides and honest stories from Islamic education.</h1>
-    <p class="lede">Parent guides and practical resources for researching Islamic schools.</p>
-    <form class="blog-search" onsubmit="event.preventDefault();">
-      <input class="input" type="search" placeholder="Search articles, guides, topics…" aria-label="Search articles" />
-      <button type="submit" class="btn btn--primary">Search</button>
-    </form>
+    <span class="eyebrow">Resources</span>
+    <h1>Tools to help you choose an Islamic school.</h1>
+    <p class="lede">A parent guide, a printable visit checklist and side-by-side comparison. All free.</p>
   </div>
 </section>
 
@@ -437,84 +440,34 @@
   </article>
 </div>
 
-<!-- ========== MAIN CONTENT ========== -->
-<div class="container blog-main">
-  <div>
-    <div class="section-title" style="margin-bottom:24px;">
-      <div>
-        <h2 style="font-size:1.5rem;">Latest articles</h2>
-        <p class="muted small" style="margin:4px 0 0;">Guides and resources for researching Islamic schools.</p>
-      </div>
-      <div class="muted small">Sort: <span style="font-weight:600; color:var(--ink);">Most recent</span></div>
-    </div>
-
-    <p>More guides are coming soon.</p>
-
-  </div>
-
-  <!-- ========== SIDEBAR ========== -->
-  <aside class="sidebar" aria-label="Blog sidebar">
-
-    <div class="side-card side-newsletter">
-      <h4>Email updates</h4>
-      <h3>Get future updates.</h3>
-      <p>Sign up with your email address. No regular mailing schedule is set yet.</p>
-      <form action="https://formspree.io/f/mjglvggk" method="POST">
-        <input type="hidden" name="form-name" value="newsletter-signup" />
-        <input type="hidden" name="_subject" value="Newsletter signup" />
-        <input class="input" type="email" name="email" placeholder="you@example.com" aria-label="Your email" required />
-        <button class="btn btn--accent btn--block" type="submit">Sign up</button>
-      </form>
-      <p style="font-size:0.78rem; margin:10px 0 0;">No regular mailing schedule is set yet.</p>
-    </div>
-
-    <div class="side-card">
-      <h4>Coming soon</h4>
-      <div class="top-posts">
-        <div class="top-post top-post--soon">
-          <span class="top-post__num">01</span>
-          <div>
-            <span>Our favorite Arabic curricula, ranked</span>
-            <div class="top-post__meta">Resources</div>
-          </div>
-        </div>
-        <div class="top-post top-post--soon">
-          <span class="top-post__num">02</span>
-          <div>
-            <span>Full-time hifz programs in North America: the 2026 list</span>
-            <div class="top-post__meta">Directory feature</div>
-          </div>
-        </div>
-        <div class="top-post top-post--soon">
-          <span class="top-post__num">03</span>
-          <div>
-            <span>How to evaluate a school's Islamic environment</span>
-            <div class="top-post__meta">Parent guide</div>
-          </div>
-        </div>
-        <div class="top-post top-post--soon">
-          <span class="top-post__num">04</span>
-          <div>
-            <span>Interview: running the only girls' seminary in Texas</span>
-            <div class="top-post__meta">Community</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </aside>
-</div>
+<!-- ========== TOOLS ========== -->
+<section class="container res-tools" aria-label="Free tools">
+  <a class="res-tool" href="/islamic-school-visit-checklist.pdf">
+    <h2>School visit checklist</h2>
+    <p>24 things to check when you visit. Print it and take it with you.</p>
+    <span>Open the PDF</span>
+  </a>
+  <a class="res-tool" href="/compare">
+    <h2>Compare schools</h2>
+    <p>Put schools side by side: grades, tuition, prayer, Quran and more.</p>
+    <span>Compare schools</span>
+  </a>
+  <a class="res-tool" href="/write-review">
+    <h2>Write a review</h2>
+    <p>Share your experience to help the next family choose.</p>
+    <span>Start your review</span>
+  </a>
+</section>
 
 <!-- ========== CTA BAND ========== -->
 <section class="cta-band">
   <div class="container cta-band__inner">
     <div>
-      <h2>Have a story our community should hear?</h2>
-      <p>We publish essays, founder interviews, and reported features from Muslim educators, parents, and students worldwide.</p>
+      <h2>What should we explain next?</h2>
+      <p>Tell us the question you had when choosing a school.</p>
     </div>
     <div class="cta-band__actions">
-      <a href="contact" class="btn btn--ghost">Contact the editors</a>
-      <a href="contact" class="btn btn--primary">Pitch a story</a>
+      <a href="contact" class="btn btn--primary">Send us your question</a>
     </div>
   </div>
 </section>

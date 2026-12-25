@@ -191,7 +191,7 @@ ${LISTING_CSS}
   ${FRAGMENT_LINK_FIX}
 </head>
 <body>
-<script src="/assets/site-chrome.js?v=cb961dc062"></script>
+<script src="/assets/site-chrome.js?v=13cf32125a"></script>
 <main id="main">
   <section class="section section--alt"><div class="container seo-content">
     ${content}

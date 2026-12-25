@@ -63,9 +63,9 @@
       <div class="nav-more">
         <button class="nav-more__btn" aria-expanded="false" aria-haspopup="true">More ${ICON_CHEVRON}</button>
         <div class="nav-more__menu" hidden>
-          <a href="jobs">Jobs <span class="nav-more__cs">coming soon</span></a>
-          <a href="membership">For schools</a>
-          <a href="blog">Community <span class="nav-more__cs">coming soon</span></a>
+          <a href="/compare">Compare schools</a>
+          <a href="/islamic-school-visit-checklist.pdf">School visit checklist</a>
+          <a href="/write-review">Write a review</a>
         </div>
       </div>
     </nav>
@@ -78,8 +78,9 @@
     <a href="/directory">Schools</a>
     <a href="blog">Resources</a>
     <a href="about">About</a>
-    <a href="jobs">Jobs <span class="nav-more__cs">coming soon</span></a>
-    <a href="membership">For schools</a>
+    <a href="/compare">Compare schools</a>
+    <a href="/islamic-school-visit-checklist.pdf">School visit checklist</a>
+    <a href="/write-review">Write a review</a>
     <div class="mobile-nav__auth"></div>
   </nav>
 </header>`;
@@ -123,7 +124,6 @@
           <li><a href="blog">Guides &amp; stories</a></li>
           <li><a href="/islamic-school-visit-checklist.pdf">Islamic school visit checklist</a></li>
           <li><a href="write-review">Write a review</a></li>
-          <li><a href="jobs">For educators</a></li>
         </ul>
       </div>
       <div class="footer-col">
