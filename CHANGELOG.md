@@ -1,6 +1,6 @@
 # Changelog
 
-## Preview — School Life Snapshot, five pilot schools (`feat/school-life-snapshot`)
+## 2026-12-24 — School Life Snapshot, five pilot schools (`feat/school-life-snapshot`)
 
 ### Added
 - School profiles: a "School Life Snapshot" section (daily prayer, Quran and hifz, Arabic, Ramadan, Eid, halal food, uniform). Each answer links to where the school publishes it; anything not found says "Not yet confirmed". No scores.
