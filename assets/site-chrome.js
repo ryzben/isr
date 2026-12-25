@@ -65,7 +65,7 @@
         <div class="nav-more__menu" hidden>
           <a href="jobs">Jobs <span class="nav-more__cs">coming soon</span></a>
           <a href="membership">For schools</a>
-          <a href="blog">Community <span class="nav-more__cs">coming soon</span></a>
+          <a href="/ramadan-guide">Ramadan guide</a>
         </div>
       </div>
     </nav>
@@ -80,6 +80,7 @@
     <a href="about">About</a>
     <a href="jobs">Jobs <span class="nav-more__cs">coming soon</span></a>
     <a href="membership">For schools</a>
+    <a href="/ramadan-guide">Ramadan guide</a>
     <div class="mobile-nav__auth"></div>
   </nav>
 </header>`;

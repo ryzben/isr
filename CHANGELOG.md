@@ -1,5 +1,16 @@
 # Changelog
 
+## Not deployed yet (planned January 5-8, 2027) — Ramadan guide (`feat/ramadan-guide`)
+
+### Added
+- `/ramadan-guide`: expected 2027 dates, 10 questions for parents, safety notes, a school checklist (ticks stay in the visitor's browser) and a message schools can copy. In the sitemap. No database changes.
+
+### Changed
+- More menu and phone menu: "Community (coming soon)" is replaced by "Ramadan guide".
+
+### Before deploying
+- A trusted person reads "Before your child fasts". The dates need updating every year.
+
 ## 2026-12-24 — School Life Snapshot, five pilot schools (`feat/school-life-snapshot`)
 
 ### Added

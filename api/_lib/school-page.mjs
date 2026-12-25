@@ -191,7 +191,7 @@ ${LISTING_CSS}
   ${FRAGMENT_LINK_FIX}
 </head>
 <body>
-<script src="/assets/site-chrome.js?v=cb961dc062"></script>
+<script src="/assets/site-chrome.js?v=959d93c642"></script>
 <main id="main">
   <section class="section section--alt"><div class="container seo-content">
     ${content}
@@ -386,7 +386,7 @@ export function renderNotFoundPage({
 
 export const CORE_SITEMAP_PATHS = [
   "/", "/directory", "/about", "/blog", "/blog-post", "/contact", "/claim",
-  "/add-school", "/privacy", "/terms",
+  "/add-school", "/privacy", "/terms", "/ramadan-guide",
 ];
 
 // Only the 50 states + DC get pages, and only while they have a school: a
