@@ -35,7 +35,7 @@ const PRIVATE = [
 
 // Must still be served with 200.
 const PUBLIC = [
-  "/", "/directory", "/jobs", "/blog", "/blog-post", "/about", "/contact", "/claim", "/add-school",
+  "/", "/directory", "/jobs", "/post-a-job", "/blog", "/blog-post", "/about", "/contact", "/claim", "/add-school",
   "/schools/al-furqan-academy", "/cities/FL/jacksonville", "/states/FL", "/sitemap.xml", "/robots.txt",
   "/data/schools.json", "/assets/styles.css", "/assets/schools-data.js", "/assets/feature-flags.js",
 ];

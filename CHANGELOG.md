@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-24 — Jobs: schools post, teachers apply (`feat/jobs`)
+
+### Added
+- `/jobs`: open jobs with search, job type and state. Applications go straight to the school.
+- `/post-a-job`: free form for any listed school, no account. An admin publishes each post from the new Jobs tab in `/admin`. Posts come down on the closing date, 60 days at most.
+- Migration 09 (`job_posts`). Visitors can read only published, open jobs, and never the sender's name or email.
+
+### Changed
+- More menu: Jobs, Compare schools, School visit checklist. The footer links to Jobs and Post a job.
+
 ## 2026-12-24 — More menu and Resources page: only things that work (`fix/more-menu`)
 
 ### Changed

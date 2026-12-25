@@ -221,6 +221,7 @@
       <button class="tab-btn" onclick="switchTab('list', this)">All Schools</button>
       <button class="tab-btn" onclick="switchTab('pending', this)">Pending <span id="pendingBadge" style="display:none;background:#ef4444;color:#fff;border-radius:99px;padding:1px 7px;font-size:0.75rem;margin-left:4px;"></span></button>
       <button class="tab-btn" onclick="switchTab('reviews', this)">Reviews <span id="reviewBadge" style="display:none;background:#ef4444;color:#fff;border-radius:99px;padding:1px 7px;font-size:0.75rem;margin-left:4px;"></span></button>
+      <button class="tab-btn" onclick="switchTab('jobs', this)">Jobs <span id="jobBadge" style="display:none;background:#ef4444;color:#fff;border-radius:99px;padding:1px 7px;font-size:0.75rem;margin-left:4px;"></span></button>
     </div>
 
     <div class="tab-pane active" id="tab-add">
@@ -364,6 +365,16 @@
         <div id="reviewQueueList"><div class="empty">Loading...</div></div>
       </div>
     </div>
+
+    <div class="tab-pane" id="tab-jobs">
+      <div class="card">
+        <h2>Jobs to check</h2>
+        <p class="field-hint">Before you publish: does the sender's email match the school's website? If not, call or email the school first.</p>
+        <div id="jobsPending"><div class="empty">Loading...</div></div>
+        <h2 style="margin-top:32px;">Jobs showing now</h2>
+        <div id="jobsLive"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -414,6 +425,7 @@
     loadSchools();
     loadPendingBadge();
     loadReviewBadge();
+    loadJobs();
   }
 
   function signOut() {
@@ -429,6 +441,7 @@
     if (name === 'list')    loadSchools();
     if (name === 'pending') loadPending();
     if (name === 'reviews') loadReviewQueue();
+    if (name === 'jobs')    loadJobs();
   }
 
   // ---- Review moderation ----
@@ -998,6 +1011,48 @@
       alert('Reject failed: ' + err.message);
       btn.disabled = false; btn.textContent = 'Reject';
     }
+  }
+
+  // ---- Jobs (migration 09). Every field comes from a public form: escape it all. ----
+  async function loadJobs() {
+    const pending = document.getElementById('jobsPending'), live = document.getElementById('jobsLive');
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/job_posts?status=in.(pending,published)&select=*,schools(name,city,state,website)&order=created_at.asc`,
+        { headers: reviewAuthHeaders() });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const jobs = await res.json(), e = escapeAdmin, today = new Date().toISOString().slice(0, 10);
+      const waiting = jobs.filter(j => j.status === 'pending');
+      const open = jobs.filter(j => j.status === 'published' && j.closes_on >= today);
+      const badge = document.getElementById('jobBadge');
+      badge.textContent = waiting.length; badge.style.display = waiting.length ? 'inline' : 'none';
+      const card = (j, buttons) => {
+        const site = String(j.schools?.website || '').replace(/^https?:\/\/(www\.)?/i, '').split('/')[0].toLowerCase();
+        const from = j.poster_email.split('@')[1].toLowerCase();
+        const match = site && (from === site || from.endsWith('.' + site) || site.endsWith('.' + from));
+        return `<div class="sub-card">
+          <div class="sub-card__name">${e(j.title)}</div>
+          <div class="sub-card__meta">${e(j.schools?.name)} · ${e(j.schools?.city)}, ${e(j.schools?.state)} · ${e(j.category)} · ${e(j.hours)}${j.pay ? ' · ' + e(j.pay) : ''} · closes ${e(j.closes_on)}</div>
+          <div class="sub-card__body" style="white-space:pre-line">${e(j.description)}</div>
+          <div class="sub-card__contact">Apply: <strong>${e(j.apply_to)}</strong><br>
+            Sent by (private): <strong>${e(j.poster_name)}</strong> · <a href="mailto:${e(j.poster_email)}">${e(j.poster_email)}</a><br>
+            School website: ${site ? e(site) : 'not listed'} · <strong style="color:${match ? '#15803D' : '#B42318'}">${match ? 'Email matches the school website' : 'Email does NOT match the school website'}</strong></div>
+          <div class="sub-card__actions">${buttons.map(([label, status, cls]) => `<button class="${cls}" onclick="setJob('${e(j.id)}','${status}',this)">${label}</button>`).join('')}</div>
+        </div>`;
+      };
+      pending.innerHTML = waiting.map(j => card(j, [['✓ Publish', 'published', 'btn-approve'], ['Reject', 'rejected', 'btn-reject']])).join('') || '<div class="empty">No jobs to check.</div>';
+      live.innerHTML = open.map(j => card(j, [['Take down', 'closed', 'btn-reject']])).join('') || '<div class="empty">No jobs are showing.</div>';
+    } catch (err) { pending.innerHTML = `<div class="empty">Could not load jobs: ${escapeAdmin(err.message)}</div>`; }
+  }
+
+  async function setJob(id, status, btn) {
+    btn.disabled = true;
+    const body = status === 'published' ? { status, published_at: new Date().toISOString() } : { status };
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/job_posts?id=eq.${encodeURIComponent(id)}`,
+        { method: 'PATCH', headers: { ...reviewAuthHeaders(), 'Prefer': 'return=representation' }, body: JSON.stringify(body) });
+      if (!res.ok || !(await res.json()).length) throw new Error('HTTP ' + res.status);
+      loadJobs();
+    } catch (err) { btn.disabled = false; btn.textContent = 'Failed, try again'; console.error(err); }
   }
 
   initAdmin();

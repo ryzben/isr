@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Islamic-school jobs — coming soon | Islamic School Review</title>
-  <meta name="description" content="The Islamic School Review jobs board is coming soon. Register your interest while we prepare the service." />
+  <title>Jobs at Islamic schools | Islamic School Review</title>
+  <meta name="description" content="Open teaching and staff jobs at Islamic schools in the United States. Free for schools to post, free for teachers to use." />
   <link rel="canonical" href="https://www.islamicschoolreview.com/jobs" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="theme-color" content="#0F5132" />
@@ -13,69 +13,95 @@
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css?v=d77c368aa2" />
   <style>
-    .jobs-coming-soon { max-width: 720px; margin: 0 auto; text-align: center; }
-    .jobs-interest-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; margin: 28px auto 0; max-width: 680px; }
-    .jobs-interest-form .input, .jobs-interest-form .select { min-width: 0; }
-    .jobs-interest-status { min-height: 1.5em; margin-top: 16px; }
-    @media (max-width: 650px) { .jobs-interest-form { grid-template-columns: 1fr; } }
+    .jb-top { background: var(--surface-alt); padding: 56px 0 44px; }
+    .jb-top .container { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
+    .jb-top h1 { margin: 0 0 10px; } .jb-top p { margin: 0; max-width: 52ch; font-size: var(--fs-md); color: var(--ink-soft); }
+    .jb-body { padding-top: 32px; padding-bottom: 80px; min-height: 340px; }
+    .jb-filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .jb-count { margin: 0 0 8px; color: var(--muted); }
+    .jb-list { list-style: none; margin: 0; padding: 0; }
+    .jb-job { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; padding: 28px 0; border-top: 1px solid var(--line-strong); }
+    .jb-job h2 { margin: 0 0 4px; font-size: var(--fs-xl); overflow-wrap: anywhere; }
+    .jb-job p { margin: 0; } .jb-facts { color: var(--ink-soft); margin-top: 6px !important; }
+    .jb-job details { grid-column: 1 / -1; } .jb-job summary { cursor: pointer; color: var(--primary); font-weight: 600; padding: 8px 0; width: fit-content; }
+    .jb-desc { white-space: pre-line; max-width: 72ch; overflow-wrap: anywhere; }
+    .jb-apply { text-align: right; } .jb-apply small { display: block; margin-top: 8px; color: var(--muted); }
+    .jb-empty { max-width: 620px; padding: 24px 0; } .jb-empty h2 { margin: 0 0 10px; } .jb-empty p { margin: 0 0 22px; font-size: var(--fs-md); color: var(--ink-soft); }
+    .jb-safe { margin: 32px 0 0; font-size: var(--fs-sm); color: var(--muted); max-width: 72ch; }
+    @media (max-width: 720px) { .jb-filters, .jb-job { grid-template-columns: minmax(0, 1fr); } .jb-apply { text-align: left; } .jb-top { padding: 36px 0 32px; } }
   </style>
 </head>
 <body>
 
-<script src="assets/site-chrome.js?v=13cf32125a"></script>
+<script src="assets/site-chrome.js?v=9ba1f172f8"></script>
 
 <main id="main">
-  <section class="section section--alt">
-    <div class="container jobs-coming-soon">
-      <span class="eyebrow">Coming soon</span>
-      <h1>Islamic-school jobs board</h1>
-      <p class="lede">Job listings, job posting, applications, and educator profiles are not available yet. Register your interest while we prepare the service; submitting this form does not guarantee a launch date or follow-up email.</p>
-
-      <form class="jobs-interest-form" id="jobsInterestForm" action="https://formspree.io/f/mjglvggk" method="POST">
-        <input type="hidden" name="_subject" value="Jobs board interest — IslamicSchoolReview.com" />
-        <input type="hidden" name="form_type" value="jobs_waitlist" />
-        <label class="sr-only" for="jobsInterestEmail">Email address</label>
-        <input class="input" type="email" id="jobsInterestEmail" name="email" placeholder="you@example.com" required autocomplete="email" />
-        <label class="sr-only" for="jobsInterestType">I am interested as</label>
-        <select class="select" id="jobsInterestType" name="interest_type" required>
-          <option value="">I am interested as…</option>
-          <option value="educator">An educator</option>
-          <option value="school">A school representative</option>
-        </select>
-        <button class="btn btn--primary" type="submit">Register interest</button>
-      </form>
-      <p class="jobs-interest-status" id="jobsInterestStatus" role="status" aria-live="polite"></p>
-      <p><a href="claim">For school listing claims</a> · <a href="directory">Browse schools</a></p>
+  <section class="jb-top">
+    <div class="container">
+      <div><h1>Jobs at Islamic schools</h1><p>Schools post their open jobs here for free. You apply directly to the school.</p></div>
+      <a class="btn btn--cta btn--lg" href="/post-a-job">Post a job</a>
     </div>
   </section>
+  <div class="container jb-body">
+    <div class="jb-filters" id="filters" hidden>
+      <input class="input" type="search" id="q" placeholder="Search by job, school or city" aria-label="Search jobs" />
+      <select class="select" id="cat" aria-label="Job type"><option value="">All job types</option></select>
+      <select class="select" id="st" aria-label="State"><option value="">All states</option></select>
+    </div>
+    <p class="jb-count" id="count" role="status" aria-live="polite">Loading jobs…</p>
+    <ul class="jb-list" id="list"></ul>
+    <div class="jb-empty" id="empty" hidden>
+      <h2>No open jobs right now</h2>
+      <p>Is your school hiring? Post the job for free. We check it, then it shows here and teachers apply to you directly.</p>
+      <a class="btn btn--primary btn--lg" href="/post-a-job">Post the first job</a>
+    </div>
+    <p class="jb-safe" id="safe" hidden>We check each post before it shows, but the school is responsible for the details. Never pay to apply for a job.</p>
+  </div>
 </main>
 
 <div id="site-footer"></div>
 <script src="assets/main.js?v=f3978bfb40"></script>
 <script>
-  const jobsInterestForm = document.getElementById("jobsInterestForm");
-  jobsInterestForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const button = jobsInterestForm.querySelector('button[type="submit"]');
-    const status = document.getElementById("jobsInterestStatus");
-    button.disabled = true;
-    status.textContent = "Submitting…";
-    try {
-      const response = await fetch(jobsInterestForm.action, {
-        method: "POST",
-        body: new FormData(jobsInterestForm),
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) throw new Error(`Form submission failed (${response.status}).`);
-      jobsInterestForm.reset();
-      status.textContent = "Your interest was submitted. There is no launch date yet.";
-    } catch (error) {
-      console.error("Could not submit jobs-board interest:", error);
-      status.textContent = "We could not submit your interest. Please try again later.";
-    } finally {
-      button.disabled = false;
-    }
-  });
+{
+  const API = "https://vprltwjduekabkizlbkv.supabase.co/rest/v1/";
+  const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZwcmx0d2pkdWVrYWJraXpsYmt2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2NDE3MzEsImV4cCI6MjA5MzIxNzczMX0.oHNRX6q9jXbR8W3yULzWf1bstHVulYJOGghmthQazTA";
+  const HEADERS = { apikey: KEY, Authorization: "Bearer " + KEY }; // public key; the database decides what it may do
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const day = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" });
+  const applyLink = (job) => /^https?:\/\//i.test(job.apply_to)
+    ? `<a class="btn btn--primary" href="${esc(job.apply_to)}" target="_blank" rel="noopener noreferrer nofollow">Apply at the school</a>`
+    : `<a class="btn btn--primary" href="mailto:${esc(job.apply_to)}?subject=${encodeURIComponent(job.title)}">Apply by email</a><small>${esc(job.apply_to)}</small>`;
+  let jobs = [];
+
+  const row = (job) => `<li class="jb-job">
+    <div><h2>${esc(job.title)}</h2>
+      <p><a href="/schools/${encodeURIComponent(job.school_id)}">${esc(job.schools?.name)}</a>, ${esc(job.schools?.city)}, ${esc(job.schools?.state)}</p>
+      <p class="jb-facts">${[job.category, job.hours, job.pay].filter(Boolean).map(esc).join(" · ")}</p></div>
+    <div class="jb-apply">${applyLink(job)}<small>Closes ${day(job.closes_on)}</small></div>
+    <details><summary>About this job</summary><p class="jb-desc">${esc(job.description)}</p></details></li>`;
+
+  function show() {
+    const q = $("q").value.trim().toLowerCase();
+    const found = jobs.filter((j) => (!$("cat").value || j.category === $("cat").value) && (!$("st").value || j.schools?.state === $("st").value)
+      && (!q || [j.title, j.schools?.name, j.schools?.city, j.category].join(" ").toLowerCase().includes(q)));
+    $("list").innerHTML = found.map(row).join("");
+    $("count").textContent = found.length ? `${found.length} open ${found.length === 1 ? "job" : "jobs"}` : "No jobs match your search.";
+  }
+  const options = (el, values) => [...new Set(values.filter(Boolean))].sort().forEach((v) => el.add(new Option(v, v)));
+
+  fetch(API + "job_posts?select=id,school_id,title,category,hours,pay,description,apply_to,closes_on,schools(name,city,state)&order=published_at.desc", { headers: HEADERS })
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then((data) => {
+      jobs = data;
+      if (!jobs.length) { $("count").hidden = true; $("empty").hidden = false; return; }
+      options($("cat"), jobs.map((j) => j.category)); options($("st"), jobs.map((j) => j.schools?.state));
+      $("filters").hidden = $("safe").hidden = false;
+      ["q", "cat", "st"].forEach((id) => $(id).addEventListener("input", show));
+      show();
+    })
+    .catch((err) => { console.error("Could not load jobs:", err); $("count").textContent = "We could not load the jobs. Please refresh the page in a minute."; });
+}
 </script>
 </body>
 </html>

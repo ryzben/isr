@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Post a job at your Islamic school | Islamic School Review</title>
+  <meta name="description" content="Post an open job at your Islamic school for free. We check it, then teachers apply to you directly." />
+  <link rel="canonical" href="https://www.islamicschoolreview.com/post-a-job" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="theme-color" content="#0F5132" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css?v=d77c368aa2" />
+  <style>
+    .pj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 32px 64px; padding-top: 56px; padding-bottom: 80px; align-items: start; }
+    .pj h1 { margin: 0 0 12px; } .pj-lede { font-size: var(--fs-md); color: var(--ink-soft); margin: 0 0 28px; }
+    .pj aside h2 { font-size: var(--fs-lg); margin: 0 0 10px; } .pj aside ol { margin: 0; padding-left: 20px; color: var(--ink-soft); } .pj aside li { margin-bottom: 8px; }
+    .pj form, .pj-done { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: 32px; }
+    .pj-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .pj-f { margin-bottom: 20px; min-width: 0; } .pj-f label { display: block; font-weight: 600; margin-bottom: 6px; }
+    .pj-f .input, .pj-f .select, .pj-f .textarea { width: 100%; } .pj-f small { display: block; margin-top: 6px; color: var(--muted); }
+    .pj-ok { display: grid; grid-template-columns: 22px 1fr; gap: 12px; margin: 4px 0 20px; cursor: pointer; } .pj-ok input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--primary); }
+    .pj-err { color: var(--danger); font-weight: 600; margin: 14px 0 0; } .pj-err:empty { display: none; }
+    .pj-trap { position: absolute; left: -9999px; }
+    @media (max-width: 860px) { .pj, .pj-row { grid-template-columns: minmax(0, 1fr); } .pj { padding-top: 32px; } .pj form { padding: 22px; } }
+  </style>
+</head>
+<body>
+
+<script src="assets/site-chrome.js?v=9ba1f172f8"></script>
+
+<main id="main">
+  <div class="container pj">
+    <aside>
+      <h1>Post a job at your school</h1>
+      <p class="pj-lede">Free for every school in our directory. No account needed.</p>
+      <h2>What happens next</h2>
+      <ol>
+        <li>You send the job.</li>
+        <li>We check that it comes from the school.</li>
+        <li>It shows on our Jobs page, and people apply to you directly.</li>
+        <li>It comes down on the closing date, or after 60 days at most.</li>
+      </ol>
+    </aside>
+    <form id="form">
+      <div class="pj-f"><label for="school">School</label>
+        <select class="select" id="school" name="school_id" required><option value="">Loading schools…</option></select>
+        <small>Not on the list? <a href="/add-school?mode=add">Add your school first</a>. It is free.</small></div>
+      <div class="pj-f"><label for="title">Job title</label>
+        <input class="input" id="title" name="title" minlength="3" maxlength="120" placeholder="Third grade teacher" required /></div>
+      <div class="pj-row">
+        <div class="pj-f"><label for="category">Job type</label><select class="select" id="category" name="category" required><option>Teaching</option><option>Quran and Islamic studies</option><option>Arabic</option><option>Leadership</option><option>Support staff</option></select></div>
+        <div class="pj-f"><label for="hours">Hours</label><select class="select" id="hours" name="hours" required><option>Full-time</option><option>Part-time</option></select></div>
+        <div class="pj-f"><label for="pay">Pay (optional)</label><input class="input" id="pay" name="pay" maxlength="80" placeholder="$42,000 to $50,000 a year" /></div>
+        <div class="pj-f"><label for="closes">Closing date (optional)</label><input class="input" type="date" id="closes" name="closes_on" /></div>
+      </div>
+      <div class="pj-f"><label for="description">About the job</label>
+        <textarea class="textarea" id="description" name="description" rows="7" minlength="30" maxlength="4000" placeholder="Duties, grades, and the experience or certificates you need" required></textarea></div>
+      <div class="pj-f"><label for="apply">Where should people apply?</label>
+        <input class="input" id="apply" name="apply_to" maxlength="300" placeholder="Your application link or hiring email" required />
+        <small>Everyone can see this.</small></div>
+      <div class="pj-row">
+        <div class="pj-f"><label for="pname">Your name</label><input class="input" id="pname" name="poster_name" minlength="2" maxlength="100" autocomplete="name" required /></div>
+        <div class="pj-f"><label for="pemail">Your school email</label><input class="input" type="email" id="pemail" name="poster_email" maxlength="200" autocomplete="email" required /></div>
+      </div>
+      <p class="muted small" style="margin:-8px 0 18px;">Your name and email stay private. We use them only to check the job.</p>
+      <div class="pj-trap" aria-hidden="true"><label>Leave this empty <input name="company_fax" tabindex="-1" autocomplete="off" /></label></div>
+      <label class="pj-ok"><input type="checkbox" required /><span>I may post jobs for this school, and the details are correct.</span></label>
+      <button class="btn btn--cta btn--lg" type="submit" id="send">Send job for review</button>
+      <p class="pj-err" id="err" role="alert"></p>
+    </form>
+    <div class="pj-done" id="done" tabindex="-1" hidden>
+      <h2 style="margin:0 0 10px;">We received your job</h2>
+      <p>We will check it and then show it on the Jobs page. We may email you if we have a question.</p>
+      <a class="btn btn--primary" href="/jobs">See the Jobs page</a>
+      <button class="btn btn--ghost" type="button" id="again">Post another job</button>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/main.js?v=f3978bfb40"></script>
+<script>
+{
+  const API = "https://vprltwjduekabkizlbkv.supabase.co/rest/v1/";
+  const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZwcmx0d2pkdWVrYWJraXpsYmt2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2NDE3MzEsImV4cCI6MjA5MzIxNzczMX0.oHNRX6q9jXbR8W3yULzWf1bstHVulYJOGghmthQazTA";
+  const HEADERS = { apikey: KEY, Authorization: "Bearer " + KEY }; // public key; the database decides what it may do
+  const $ = (id) => document.getElementById(id);
+  const form = $("form"), select = $("school"), apply = $("apply"), closes = $("closes");
+  const iso = (days) => { const d = new Date(); d.setDate(d.getDate() + days); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"); };
+  closes.min = iso(1); closes.max = iso(60);
+
+  fetch(API + "schools?select=id,name,city,state&order=name.asc", { headers: HEADERS })
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then((schools) => {
+      select.options[0].text = "Choose your school";
+      schools.forEach((s) => select.add(new Option(`${s.name} (${s.city}, ${s.state})`, s.id)));
+      select.value = new URLSearchParams(location.search).get("school") || "";
+      if (select.selectedIndex < 0) select.value = "";
+    })
+    .catch((err) => { console.error("Could not load schools:", err); select.options[0].text = "Could not load schools. Please refresh."; });
+
+  // Accepts "https://…", "school.org/careers" or an email address.
+  function applyValue() {
+    const v = apply.value.trim();
+    if (/^[^\s@"<>?&]+@[^\s@"<>?&]+\.[a-z]{2,}$/i.test(v)) return v;
+    const url = /^https?:\/\//i.test(v) ? v : "https://" + v;
+    return /^https?:\/\/[^\s"<>/@]+\.[a-z]{2,}([/?#:][^\s"<>]*)?$/i.test(url) ? url : "";
+  }
+  apply.addEventListener("input", () => apply.setCustomValidity(""));
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    $("err").textContent = "";
+    const applyTo = applyValue();
+    if (!applyTo) { apply.setCustomValidity("Enter a web link or an email address."); apply.reportValidity(); return; }
+    const data = Object.fromEntries(new FormData(form));
+    if (data.company_fax) return finish(); // filled only by robots
+    delete data.company_fax;
+    for (const k in data) data[k] = data[k].trim();
+    data.apply_to = applyTo;
+    if (!data.pay) delete data.pay;
+    if (!data.closes_on) delete data.closes_on;
+    const send = $("send"); send.disabled = true; send.textContent = "Sending…";
+    try {
+      const res = await fetch(API + "job_posts", { method: "POST", body: JSON.stringify(data),
+        headers: { ...HEADERS, "Content-Type": "application/json", Prefer: "return=minimal" } });
+      if (!res.ok) throw new Error("HTTP " + res.status + " " + (await res.text()));
+      // Tell the site owner by email. The job is already saved, so a failure here is not shown.
+      fetch("https://formspree.io/f/mjglvggk", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ _subject: "New job to check on Islamic School Review", school: select.selectedOptions[0].text, job: data.title, email: data.poster_email,
+          next_step: "Open https://www.islamicschoolreview.com/admin and choose the Jobs tab." }) })
+        .catch((err) => console.error("Owner email failed:", err));
+      finish();
+    } catch (err) {
+      console.error("Could not send the job:", err);
+      $("err").textContent = "We could not send your job. Nothing you typed is lost. Please try again in a minute.";
+    } finally { send.disabled = false; send.textContent = "Send job for review"; }
+  });
+  function finish() { form.hidden = true; $("done").hidden = false; $("done").focus(); scrollTo({ top: 0, behavior: "smooth" }); }
+  $("again").addEventListener("click", () => { const s = select.value; form.reset(); select.value = s; $("done").hidden = true; form.hidden = false; });
+}
+</script>
+</body>
+</html>

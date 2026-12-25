@@ -12,7 +12,7 @@ A directory and review platform for Islamic schools across the United States. He
 - **35 schools** across FL, TX, CA, NY, NJ, IA
 - Reviews are live and real end-to-end — school pages, the directory, and the homepage all pull actual Supabase review data (no more "coming soon" placeholders anywhere reviews should show)
 - Claim Your School form at `/claim`
-- Jobs board waitlist at `/jobs`
+- Jobs at `/jobs`, posted by schools at `/post-a-job` and approved in `/admin`
 - Admin dashboard fully functional (publish, edit, delete, approve submissions)
 - Auth working (signup, signin, forgot password, account page) — see **Pending** below for the one real gap (email delivery)
 - Homepage search uses dynamic state/city dropdowns from Supabase
@@ -143,7 +143,7 @@ islamicschoolreview/
 ├── scripts/generate-seo-pages.mjs # Build step (vercel.json buildCommand): lists state/city pages, bakes directory.html's fallback state list
 ├── assets/us-states.js           # The one list of 50 states + DC: code, name, slug, state-page data
 ├── claim.html                    # Claim Your School form → Formspree + verified badge
-├── jobs.html                     # Jobs board waitlist page (full launch Q3 2026)
+├── jobs.html                     # Open jobs (posting form: post-a-job.html)
 ├── signin.html                   # Sign in + forgot password (Supabase recover endpoint)
 ├── signup.html                   # Create account
 ├── account.html                  # User dashboard (saved schools, reviews, settings)

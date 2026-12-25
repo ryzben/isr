@@ -63,9 +63,9 @@
       <div class="nav-more">
         <button class="nav-more__btn" aria-expanded="false" aria-haspopup="true">More ${ICON_CHEVRON}</button>
         <div class="nav-more__menu" hidden>
+          <a href="/jobs">Jobs</a>
           <a href="/compare">Compare schools</a>
           <a href="/islamic-school-visit-checklist.pdf">School visit checklist</a>
-          <a href="/write-review">Write a review</a>
         </div>
       </div>
     </nav>
@@ -78,9 +78,9 @@
     <a href="/directory">Schools</a>
     <a href="blog">Resources</a>
     <a href="about">About</a>
+    <a href="/jobs">Jobs</a>
     <a href="/compare">Compare schools</a>
     <a href="/islamic-school-visit-checklist.pdf">School visit checklist</a>
-    <a href="/write-review">Write a review</a>
     <div class="mobile-nav__auth"></div>
   </nav>
 </header>`;
@@ -115,6 +115,7 @@
         <ul>
           <li><a href="/add-school?mode=add">Add a school</a></li>
           <li><a href="/claim">Claim a listing</a></li>
+          <li><a href="/post-a-job">Post a job</a></li>
           <li><a href="/contact?topic=A%20specific%20school">Suggest a correction</a></li>
         </ul>
       </div>
@@ -124,6 +125,7 @@
           <li><a href="blog">Guides &amp; stories</a></li>
           <li><a href="/islamic-school-visit-checklist.pdf">Islamic school visit checklist</a></li>
           <li><a href="write-review">Write a review</a></li>
+          <li><a href="/jobs">Jobs</a></li>
         </ul>
       </div>
       <div class="footer-col">
