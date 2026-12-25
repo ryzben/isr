@@ -11,8 +11,10 @@ School records in Supabase `public.schools`, old value → new value:
 - `american-youth-academy`: website https://ayatampa.org (does not open) → https://www.ayatampa.org
 - `muslim-center-school`: website https://muslimcenter-ny.org (does not open) → https://www.muslimcenterschool.org
 - `al-noor-school`: website https://alnoorschool.org ("under construction") → https://www.alnoornyc.org
+- `al-noor-school`: address and phone (both empty) → 675 4th Ave, Brooklyn, NY 11232; (718) 768-7181. Source: the school's own site.
+- `muslim-center-school`: address and phone (both empty) → 137-58 Geranium Ave, Flushing, NY 11355; (718) 460-2127. Source: the school's own contact page.
 
-Jobs: 11 more openings in `public.job_posts`, read on each school's site the same day: Universal School (2), Legacy Learning Center (4), Noorwood Academy (5). To remove every job that we listed ourselves: `update public.job_posts set status = 'closed' where source_url is not null;`
+Jobs: 11 more openings in `public.job_posts`, read on each school's site the same day: Universal School (2), Legacy Learning Center (4), Noorwood Academy (5). Later the same evening: American Youth Academy (1) and Darussalam Seminary (1). To remove every job that we listed ourselves: `update public.job_posts set status = 'closed' where source_url is not null;`
 
 ## 2026-12-24 — Jobs listed from schools' own websites (`feat/jobs-sourced`)
 
