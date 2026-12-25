@@ -267,3 +267,13 @@ test("migration 08 (tuition school year) is written with checks and rollback", (
   }
   assert.match(read("supabase-migration-08-tuition-school-year.sql"), /ADD COLUMN IF NOT EXISTS tuition_school_year text/);
 });
+
+// ---------- Write a review ----------
+test("write-review: the form opens without signing in, and never names a school by default", () => {
+  const html = read("write-review.html");
+  assert.doesNotMatch(html, /Al-Furqan/);
+  assert.match(html, /id="schoolSelect"/);
+  // Sign-in is asked for in one place only (goToSignIn), which saves the draft first.
+  assert.equal((html.match(/location\.href = `signin/g) || []).length, 1);
+  assert.match(html, /const goToSignIn = \(\) => \{\s*if \(!saveDraft\(\)\)/);
+});

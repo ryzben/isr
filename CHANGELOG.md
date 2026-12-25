@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 — Write a review without signing in first (`fix/review-before-sign-in`)
+
+### Fixed
+- `/write-review` opens for everyone. Signing in (or creating an account) is asked for only on Submit, and the review is kept in the visitor's browser meanwhile (3 days at most, removed once submitted). An expired session no longer loses the text.
+- Opening the page without a school (homepage and footer links) now shows a school picker. It used to ask for sign-in and then land on the directory.
+- The school box shows the school being reviewed. It always said "Al-Furqan Academy, Jacksonville".
+- Phones: the page no longer scrolls sideways.
+
+### Unchanged
+- An account is still required to submit, and every review is still read before it is published. No database changes.
+
 ## 2026-12-09 — Homepage hero: School Finder story steps (`feat/hero-story-steps`)
 
 ### Changed (homepage hero panel only)

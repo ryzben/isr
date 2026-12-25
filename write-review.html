@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Write a review — Al-Furqan Academy — Islamic School Review</title>
-  <meta name="description" content="Share your honest experience with Al-Furqan Academy. Your review helps other families make informed decisions about Islamic schools in Jacksonville, FL." />
+  <title>Write a review — Islamic School Review</title>
+  <meta name="description" content="Share your honest experience with an Islamic school. Your review helps other families make informed decisions." />
   <link rel="canonical" href="https://www.islamicschoolreview.com/write-review" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="theme-color" content="#0F5132" />
@@ -242,7 +242,9 @@
     .side-card + .side-card { margin-top: 16px; }
 
     @media (max-width: 960px) {
-      .form-layout { grid-template-columns: 1fr; gap: 32px; }
+      .form-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .submit-row { flex-wrap: wrap; }
+      .star-input { max-width: 100%; }
       .sidebar { position: static; }
       .role-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -263,19 +265,28 @@
 <section class="review-hero">
   <div class="container">
     <div class="breadcrumbs">
-      <a href="index">Home</a> · <a href="directory">Directory</a> · <a href="school">Al-Furqan Academy</a> · <span>Write a review</span>
+      <a href="index">Home</a> · <a href="directory">Directory</a> · <a href="directory" id="crumbSchool" hidden></a><span id="crumbSep" hidden> · </span><span>Write a review</span>
     </div>
     <h1>Share your experience</h1>
     <p class="lede">Your review helps other families make informed decisions. Please be specific, fair, and focused on your own experience — not on individual staff or students.</p>
 
-    <div class="school-context">
-      <div class="school-context__mark">AF</div>
+    <!-- Filled in by the script below: the school being reviewed, or a picker when none was chosen. -->
+    <div class="school-context" id="schoolContext" hidden>
+      <div class="school-context__mark" id="contextMark" aria-hidden="true"></div>
       <div class="school-context__body">
-        <h3>Al-Furqan Academy</h3>
-        <div class="small"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Jacksonville, FL · Full-time K–12</div>
+        <h3 id="contextName"></h3>
+        <div class="small" id="contextPlace"></div>
       </div>
-      <a href="directory" class="school-context__change">Change school</a>
+      <a href="write-review" class="school-context__change">Change school</a>
     </div>
+    <div class="school-context" id="schoolPicker" hidden>
+      <div class="school-context__body">
+        <label for="schoolSelect" style="display:block;font-weight:600;margin-bottom:8px;">Which school are you reviewing?</label>
+        <select id="schoolSelect" class="select"><option value="">Loading schools…</option></select>
+        <p class="small" style="margin:8px 0 0;">Not listed? <a href="add-school">Add the school</a> first.</p>
+      </div>
+    </div>
+    <noscript><p class="lede">Please turn on JavaScript to write a review.</p></noscript>
   </div>
 </section>
 
@@ -286,6 +297,7 @@
 
       <!-- Main form -->
       <form class="form-card" id="reviewForm">
+        <p class="verify-nudge" id="draftNotice" role="status" hidden style="margin:0 0 20px;"></p>
         <h2>Write your review</h2>
         <p class="muted">All fields are required unless marked optional.</p>
 
@@ -472,7 +484,7 @@
 
         <div class="submit-row">
           <button type="submit" class="btn btn--primary btn--lg">Submit review</button>
-          <span class="muted">Our team reads each review before it is published. Review time varies.</span>
+          <span class="muted"><span id="signinNote" hidden>You will sign in or create a free account next, and we keep what you wrote. </span>Our team reads each review before it is published. Review time varies.</span>
         </div>
       </form>
 
@@ -517,41 +529,128 @@
 
   // Parse URL params
   const params     = new URLSearchParams(location.search);
-  const schoolId   = params.get('school_id');
-  const schoolName = params.get('school_name') || 'this school';
+  let schoolId     = params.get('school_id') || '';
+  const reviewForm = document.getElementById('reviewForm');
 
-  // Require sign-in
-  let session = null;
-  try { session = JSON.parse(localStorage.getItem('isr_session') || 'null'); } catch {}
-  if (!session || Date.now() > session.expires_at) {
-    localStorage.removeItem('isr_session');
-    location.href = `signin?next=${encodeURIComponent(location.href)}`;
-    return;
-  }
+  // Anyone can fill in the form. Signing in is only needed to submit it.
+  const readSession = () => {
+    try {
+      const s = JSON.parse(localStorage.getItem('isr_session') || 'null');
+      if (s && s.user && s.access_token && Date.now() < s.expires_at) return s;
+      localStorage.removeItem('isr_session');
+    } catch {}
+    return null;
+  };
+  document.getElementById('signinNote').hidden = Boolean(readSession());
 
-  // Redirect if no school_id
-  if (!schoolId) { location.replace('directory'); return; }
+  // The draft lets a visitor sign in (or create an account) without losing the review.
+  // It stays in this browser only, for 3 days at most, and is removed once submitted.
+  const DRAFT_KEY = 'isr_review_draft';
+  const DRAFT_MAX_AGE = 3 * 24 * 60 * 60 * 1000;
+  const saveDraft = () => {
+    const radios = {};
+    reviewForm.querySelectorAll('input[type="radio"]:checked').forEach((r) => { radios[r.name] = r.value; });
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        savedAt: Date.now(), schoolId, radios,
+        title: reviewForm.querySelector('#title').value,
+        body : reviewForm.querySelector('#body').value,
+        years: reviewForm.querySelector('#years').value,
+      }));
+      return true;
+    } catch { return false; }
+  };
+  const clearDraft = () => { try { localStorage.removeItem(DRAFT_KEY); } catch {} };
+  const restoreDraft = () => {
+    let draft = null;
+    try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch {}
+    if (!draft) return;
+    if (!(Date.now() - draft.savedAt < DRAFT_MAX_AGE)) { clearDraft(); return; }
+    if (draft.schoolId !== schoolId) return;
+    reviewForm.querySelectorAll('input[type="radio"]').forEach((r) => {
+      if (draft.radios && draft.radios[r.name] === r.value) r.checked = true;
+    });
+    reviewForm.querySelector('#title').value = draft.title || '';
+    reviewForm.querySelector('#years').value = draft.years || '';
+    const body = reviewForm.querySelector('#body');
+    body.value = draft.body || '';
+    body.dispatchEvent(new Event('input'));
+    const notice = document.getElementById('draftNotice');
+    notice.textContent = readSession()
+      ? 'You are signed in and your review is still here. Tick the two boxes at the end, then select Submit review.'
+      : 'We kept the review you started.';
+    notice.hidden = false;
+  };
+  const goToSignIn = () => {
+    if (!saveDraft()) {
+      ISR.toast('This browser could not save your review. Copy your text before you sign in.', 'error');
+      return false;
+    }
+    location.href = `signin?next=${encodeURIComponent(location.pathname + location.search)}`;
+    return true;
+  };
 
   // Where to go after submitting: ?next= when it is a path on this site
   // (starts with a single "/"), otherwise the school's page.
-  const schoolPath = `/schools/${encodeURIComponent(schoolId)}`;
-  const returnTo = (() => {
+  const returnPath = () => {
+    const schoolPath = `/schools/${encodeURIComponent(schoolId)}`;
     const next = params.get('next') || '';
     if (!next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return schoolPath;
     try {
       const url = new URL(next, location.origin);
       return url.origin === location.origin ? url.pathname + url.search + url.hash : schoolPath;
     } catch { return schoolPath; }
-  })();
+  };
 
-  // Update heading and breadcrumb with school name
-  const decoded = decodeURIComponent(schoolName);
-  document.title = `Write a review — ${decoded} — Islamic School Review`;
-  const h1 = document.querySelector('.review-hero h1');
-  if (h1) h1.textContent = `Review ${decoded}`;
-  document.querySelectorAll('.breadcrumbs a[href="school"]').forEach(a => {
-    a.textContent = decoded;
-    a.href = `schools/${encodeURIComponent(schoolId)}`;
+  // Heading, breadcrumb and school box
+  const showSchool = (school) => {
+    document.title = `Write a review — ${school.name} — Islamic School Review`;
+    document.querySelector('.review-hero h1').textContent = `Review ${school.name}`;
+    const crumb = document.getElementById('crumbSchool');
+    crumb.textContent = school.name;
+    crumb.href = `schools/${encodeURIComponent(school.id)}`;
+    crumb.hidden = false;
+    document.getElementById('crumbSep').hidden = false;
+    document.getElementById('contextMark').textContent = school.initials || '';
+    document.getElementById('contextMark').hidden = !school.initials;
+    document.getElementById('contextName').textContent = school.name;
+    document.getElementById('contextPlace').textContent = [school.city, school.state].filter(Boolean).join(', ');
+    document.getElementById('schoolContext').hidden = false;
+    document.getElementById('schoolPicker').hidden = true;
+  };
+  const picker = document.getElementById('schoolSelect');
+  const showPicker = (schools) => {
+    picker.replaceChildren(new Option('Choose a school…', ''),
+      ...schools.map((s) => new Option([s.name, [s.city, s.state].filter(Boolean).join(', ')].filter(Boolean).join(' — '), s.id)));
+    document.getElementById('schoolPicker').hidden = false;
+  };
+
+  if (schoolId) showSchool({ id: schoolId, name: params.get('school_name') || 'this school' });
+  else document.getElementById('schoolPicker').hidden = false;
+  if (schoolId) restoreDraft();
+
+  import('/assets/schools-data.js?v=dec9593ff9').then(async (data) => {
+    const schools = await data.getSchools();
+    const view = (s) => ({ id: s.id, name: s.name, city: s.city, state: s.state, initials: data.schoolInitials(s.name) });
+    const current = schools.find((s) => s.id === schoolId);
+    if (current) showSchool(view(current));
+    else if (!schoolId) showPicker(schools);
+    picker.addEventListener('change', () => {
+      const chosen = schools.find((s) => s.id === picker.value);
+      if (!chosen) return;
+      schoolId = chosen.id;
+      // Keep the choice in the address, so signing in or reloading returns to this school.
+      params.set('school_id', chosen.id);
+      params.set('school_name', chosen.name);
+      history.replaceState(null, '', `${location.pathname}?${params}`);
+      showSchool(view(chosen));
+      if (!reviewForm.querySelector('#body').value && !reviewForm.querySelector('#title').value) restoreDraft();
+    });
+  }).catch((error) => {
+    console.error('Could not load the school list:', error);
+    if (!schoolId) {
+      picker.replaceChildren(new Option('The school list could not load. Please reload the page.', ''));
+    }
   });
 
   // Submit handler
@@ -576,14 +675,21 @@
       p.textContent = message;
       field.setAttribute('aria-invalid', 'true');
       field.insertAdjacentElement('afterend', p);
-      (field.matches('input, textarea') ? field : field.querySelector('input')).focus();
+      (field.matches('input, textarea, select') ? field : field.querySelector('input')).focus();
       btn.disabled = false;
       btn.textContent = 'Submit review';
     };
+    if (!schoolId) return fail(picker, 'Choose the school you are reviewing.');
     if (!rating) return fail(form.querySelector('.star-input'), 'Select an overall rating from 1 to 5 stars.');
     if (!title)  return fail(form.querySelector('#title'), 'Add a short headline for your review.');
     if (!body || body.length < 100) return fail(form.querySelector('#body'), `Your review needs at least 100 characters. You have ${body ? body.length : 0}.`);
 
+    // The review is complete: now ask a signed-out visitor to sign in, and keep the text.
+    const session = readSession();
+    if (!session) {
+      if (!goToSignIn()) { btn.disabled = false; btn.textContent = 'Submit review'; }
+      return;
+    }
     const user = session.user;
 
     // Optional sub-ratings + reviewer context (persisted since migration 01)
@@ -639,10 +745,18 @@
       return;
     }
 
+    if (res.status === 401) {
+      // The session ended on the server: sign in again without losing the text.
+      try { localStorage.removeItem('isr_session'); } catch {}
+      if (!goToSignIn()) { btn.disabled = false; btn.textContent = 'Submit review'; }
+      return;
+    }
+
     if (res.ok) {
+      clearDraft();
       // Reviews are moderated, so say so on the page they return to (shown by site-chrome.js).
       try { sessionStorage.setItem('isr_flash', 'Thank you! Your review was submitted and will appear once it has been approved.'); } catch {}
-      location.href = returnTo;
+      location.href = returnPath();
     } else {
       const err = await res.json().catch(() => ({}));
       ISR.toast('Failed to submit: ' + (err.message || err.details || 'Please try again.'), 'error');
