@@ -13,6 +13,16 @@ School records in Supabase `public.schools`, old value → new value:
 - `al-noor-school`: website https://alnoorschool.org ("under construction") → https://www.alnoornyc.org
 - `al-noor-school`: address and phone (both empty) → 675 4th Ave, Brooklyn, NY 11232; (718) 768-7181. Source: the school's own site.
 - `muslim-center-school`: address and phone (both empty) → 137-58 Geranium Ave, Flushing, NY 11355; (718) 460-2127. Source: the school's own contact page.
+- Nine schools that had no website (website, address and phone were empty unless an old value is shown). Source: each school's own site.
+  - `alazhar-school`: website https://www.alazharschool.net
+  - `clara-mohammed-school-of-miami`: website https://claramohammedschool.org
+  - `salah-tawfik-elementary-and-middle-school`: website https://stemschool.net; address 5457 NW 108th Ave → 5455 NW 108th Ave
+  - `austin-peace-academy`: https://www.apacademy.org; 5110 Manor Rd, Austin, TX 78723; (512) 926-1737
+  - `darul-arqam-school`: https://www.darularqamschools.org; 11815 Adel Rd, Houston, TX 77067 (North campus); (281) 583-1984
+  - `good-tree-academy`: https://goodtreeacademy.org; 3600 K Ave, Plano, TX 75074; (972) 836-6322
+  - `ilm-academy`: https://ilmacademy.org; 1209 Conrad Sauer Dr, Houston, TX 77043; (713) 464-4720
+  - `the-iman-academy`: https://www.imanacademy.org; 6240 Highway 6 South, Houston, TX 77083 (Southwest campus); (281) 498-1345
+  - `the-qalam-collegiate-academy`: website https://myqca.org
 
 Jobs: 11 more openings in `public.job_posts`, read on each school's site the same day: Universal School (2), Legacy Learning Center (4), Noorwood Academy (5). Later the same evening: American Youth Academy (1) and Darussalam Seminary (1). To remove every job that we listed ourselves: `update public.job_posts set status = 'closed' where source_url is not null;`
 
