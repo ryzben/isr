@@ -8,6 +8,9 @@ School records in Supabase `public.schools`, old value → new value:
 - `brighter-horizons-academy`: website (empty) → https://www.bhaprep.org
 - `granada-islamic-school`: grades K–8 → PreK–12 (also in the description).
 - `al-arqam-islamic-school`: website https://alarqam.com (now a "domain for sale" page) → https://www.alarqamislamicschool.org (address and phone match).
+- `american-youth-academy`: website https://ayatampa.org (does not open) → https://www.ayatampa.org
+- `muslim-center-school`: website https://muslimcenter-ny.org (does not open) → https://www.muslimcenterschool.org
+- `al-noor-school`: website https://alnoorschool.org ("under construction") → https://www.alnoornyc.org
 
 Jobs: 11 more openings in `public.job_posts`, read on each school's site the same day: Universal School (2), Legacy Learning Center (4), Noorwood Academy (5). To remove every job that we listed ourselves: `update public.job_posts set status = 'closed' where source_url is not null;`
 
