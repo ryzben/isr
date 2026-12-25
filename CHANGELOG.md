@@ -22,7 +22,7 @@ School records in Supabase `public.schools`, old value → new value:
   - `good-tree-academy`: https://goodtreeacademy.org; 3600 K Ave, Plano, TX 75074; (972) 836-6322
   - `ilm-academy`: https://ilmacademy.org; 1209 Conrad Sauer Dr, Houston, TX 77043; (713) 464-4720
   - `the-iman-academy`: https://www.imanacademy.org; 6240 Highway 6 South, Houston, TX 77083 (Southwest campus); (281) 498-1345
-  - `the-qalam-collegiate-academy`: website https://myqca.org
+  - `the-qalam-collegiate-academy`: website https://myqca.org; address (was empty) 1625 Ferris Rd, Garland, TX 75044; city Richardson → Garland
 
 Jobs: 11 more openings in `public.job_posts`, read on each school's site the same day: Universal School (2), Legacy Learning Center (4), Noorwood Academy (5). Later the same evening: American Youth Academy (1) and Darussalam Seminary (1). To remove every job that we listed ourselves: `update public.job_posts set status = 'closed' where source_url is not null;`
 
