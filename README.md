@@ -22,7 +22,6 @@ A directory and review platform for Islamic schools across the United States. He
 - Footer has a dedicated **For Schools** section with listing and claim links
 - Account page (`/account`) now has working password change, TOTP two-factor setup, a JSON data export, and inline review editing
 - Newsletter sign-up (footer + homepage + blog sidebar) is wired to Formspree and actually captures emails
-- Homepage prayer times widget pulls live data from the Aladhan API
 - Compare tray on `/directory` works — "+ Compare" on a result card now actually adds it to the floating compare bar
 
 ### Pending before full launch
@@ -140,7 +139,7 @@ islamicschoolreview/
 │   ├── school-page.mjs           # Renders /schools/<slug> on request from Supabase
 │   ├── seo-page.mjs              # Renders /states/<ST>, /cities/<ST>/<city>, /sitemap.xml on request
 │   └── _lib/                     # Shared templates (school-page.mjs), Supabase reads (data.mjs), headers (http.mjs)
-├── scripts/generate-seo-pages.mjs # Build step (vercel.json buildCommand): lists state/city pages, bakes directory.html's fallback state list
+├── scripts/generate-seo-pages.mjs # Build step (vercel.json buildCommand): lists state/city pages, refreshes the fallback state list and data/schools.json
 ├── assets/us-states.js           # The one list of 50 states + DC: code, name, slug, state-page data
 ├── claim.html                    # Claim Your School form → Formspree + verified badge
 ├── jobs.html                     # Open jobs (posting form: post-a-job.html)

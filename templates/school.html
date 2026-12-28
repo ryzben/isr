@@ -16,11 +16,11 @@
   <meta property="og:url" content="https://www.islamicschoolreview.com/school" />
   <meta property="og:title" content="School profile — Islamic School Review" />
   <meta property="og:description" content="Grades, tuition, location, and program highlights for Islamic schools listed on IslamicSchoolReview.com." />
-  <meta property="og:image" content="https://www.islamicschoolreview.com/assets/og-image.svg" />
+  <meta property="og:image" content="https://www.islamicschoolreview.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="School profile — Islamic School Review" />
   <meta name="twitter:description" content="Grades, tuition, and program highlights for Islamic schools listed on IslamicSchoolReview.com." />
-  <meta name="twitter:image" content="https://www.islamicschoolreview.com/assets/og-image.svg" />
+  <meta name="twitter:image" content="https://www.islamicschoolreview.com/assets/og-image.png" />
   <!-- JSON-LD School schema, populated by JS. Empty by default. -->
   <script id="schoolJsonLd" type="application/ld+json">{}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,7 +74,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 380px;
+      grid-template-columns: minmax(0, 1fr) 380px;
       gap: 40px;
       padding: 24px 0 40px;
     }
@@ -153,6 +153,7 @@
       display: flex; align-items: center; gap: 16px;
       margin-top: 20px;
     }
+    .claim-banner__text { flex: 1; min-width: 0; }
     .claim-banner strong { color: var(--accent-text); }
     .claim-banner p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
     .claim-banner .claim-note {
@@ -175,7 +176,7 @@
       padding: 24px;
       box-shadow: var(--shadow-sm);
     }
-    .side-card h3 { font-family: var(--font-sans); font-size: 1.1rem; margin: 0 0 12px; }
+    .side-card h2 { font-family: var(--font-sans); font-size: 1.1rem; margin: 0 0 12px; }
     .side-card .tuition {
       font-family: var(--font-serif);
       font-size: 1.8rem; font-weight: 600; color: var(--ink);
@@ -185,7 +186,7 @@
 
     .profile-main {
       display: grid;
-      grid-template-columns: 1fr 320px;
+      grid-template-columns: minmax(0, 1fr) 320px;
       gap: 40px;
       padding: 32px 0 64px;
     }
@@ -197,12 +198,12 @@
 
     .facts-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 12px;
       margin: 16px 0;
     }
     .fact {
-      display: flex; justify-content: space-between;
+      display: flex; justify-content: space-between; gap: 4px 16px;
       padding: 12px 16px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -210,7 +211,8 @@
       font-size: 0.92rem;
     }
     .fact span:first-child { color: var(--muted); }
-    .fact span:last-child { color: var(--ink); font-weight: 500; }
+    /* Long values (programs, email addresses) wrap instead of widening the page. */
+    .fact span:last-child { color: var(--ink); font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
 
     .similar-grid {
       display: grid; grid-template-columns: repeat(3, 1fr);
@@ -288,13 +290,16 @@
     .not-found p { margin: 0 0 18px; color: var(--muted); }
 
     @media (max-width: 960px) {
-      .hero-grid, .profile-main { grid-template-columns: 1fr; }
+      .hero-grid, .profile-main { grid-template-columns: minmax(0, 1fr); }
       .profile-side { position: static; }
       .quick-facts { grid-template-columns: repeat(2, 1fr); }
       .similar-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 600px) {
-      .facts-grid { grid-template-columns: 1fr; }
+      .facts-grid { grid-template-columns: minmax(0, 1fr); }
+      .claim-banner { flex-wrap: wrap; }
+      .claim-banner__text { flex-basis: calc(100% - 60px); }
+      .claim-banner .btn { width: 100%; }
       .life-row { grid-template-columns: 1fr; }
       .similar-grid { grid-template-columns: 1fr; }
     }
@@ -338,7 +343,7 @@
 
         <aside class="profile-side">
           <div class="side-card">
-            <h3>Tuition &amp; contact</h3>
+            <h2>Tuition &amp; contact</h2>
             <!--ssr:tuition--><!--/ssr:tuition-->
 
             <div style="margin-top:16px;">
@@ -363,8 +368,8 @@
             <!-- Compare picker panel -->
             <div id="comparePicker" style="display:none;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;">
               <p style="font-size:0.82rem;font-weight:600;margin:0 0 8px;color:var(--ink);">Compare with another school:</p>
-              <input id="compareSearch" type="text" placeholder="Search by name, state, city or zip…"
-                style="width:100%;padding:8px 10px;border:1.5px solid var(--line-strong);border-radius:var(--r-md);font:inherit;font-size:0.88rem;outline:none;margin-bottom:8px;"
+              <input id="compareSearch" type="text" aria-label="Search schools to compare" placeholder="Search by name, state, city or zip…"
+                style="width:100%;padding:8px 10px;border:1.5px solid var(--line-strong);border-radius:var(--r-md);font:inherit;font-size:0.88rem;margin-bottom:8px;"
                 oninput="filterCompareList(this.value)" />
               <div id="comparePickerList" style="max-height:200px;overflow-y:auto;"></div>
             </div>
@@ -440,7 +445,7 @@
 
       <aside class="profile-side">
         <div class="side-card">
-          <h3>Helpful next steps</h3>
+          <h2>Helpful next steps</h2>
           <ul style="list-style:none; padding:0; margin:0;">
             <li style="padding:10px 0; border-bottom:1px solid var(--line);">
               <a href="directory">← Back to all schools</a>
@@ -468,7 +473,7 @@
      gallery, refreshes reviews (with the visitor's helpful votes), and wires
      Save and Compare. It never hides the page or shows "School not found". -->
 <script type="module">
-  import "./assets/schools-data.js?v=dec9593ff9";
+  import "./assets/schools-data.js?v=4a9d16e10b";
 
   const CORE = globalThis.ISR_CORE;
   const SUPABASE_URL = "https://vprltwjduekabkizlbkv.supabase.co";

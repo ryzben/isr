@@ -121,17 +121,44 @@
   }
 
   // ---- Filtering ------------------------------------------------------------
+  // A school matches a level when any grade it teaches falls inside that level,
+  // so "PreK–12" is elementary, middle and high. Early years count as -1, K as 0.
+  var GRADE_BANDS = { elementary: [-1, 5], middle: [6, 8], high: [9, 12] };
+
+  // The free-text grades of a listing as [low, high] pairs:
+  // "PreK–5, 9–12" -> [[-1, 5], [9, 12]]; "K–8" -> [[0, 8]]; "" -> [].
+  function gradeRanges(text) {
+    var g = String(text || "").toLowerCase()
+      .replace(/[\u2010-\u2015\u2212]/g, "-")
+      // Ages are not grades ("ages 3-5").
+      .replace(/\bages?\s*\d+(\s*(-|to|through)\s*\d+)?\+?/g, " ")
+      // Early years, with an optional age written onto it ("PK3", "Pre-K4").
+      .replace(/\b(vpk|pre-?\s?kindergarten|pre-?\s?kg?|pk|tk|dk|preschool|pre-school|nursery|developmental kindergarten)([34](?!\d))?(?![a-z])/g, " p ")
+      .replace(/\bk(\d{1,2})\b/g, "k-$1") // "K8", "K12"
+      .replace(/\b(kindergarten|kg|k)(?![a-z])/g, " k ")
+      .replace(/(\d)(st|nd|rd|th)\b/g, "$1");
+    var ranges = [];
+    function value(t) { return t === "p" ? -1 : t === "k" ? 0 : Number(t); }
+    var token = "(p|k|\\d+)";
+    var word = "(?:\\s*(?:grades?|gr\\.?)\\s*)?";
+    var re = new RegExp("(?:^|[^a-z0-9])" + token + "(?![a-z0-9])(?:" + "\\s*(?:-|to\\b|through\\b|thru\\b)\\s*" + word + token + "(?![a-z0-9]))?", "g");
+    var m;
+    while ((m = re.exec(g))) {
+      var low = value(m[1]);
+      var high = m[2] === undefined ? low : value(m[2]);
+      if (low <= 12 && high <= 12) ranges.push([Math.min(low, high), Math.max(low, high)]);
+    }
+    // Levels written as words ("Elementary and middle school").
+    if (/\belementary\b|\bprimary\b/.test(g)) ranges.push([0, 5]);
+    if (/\bmiddle\b|\bjunior high\b/.test(g)) ranges.push([6, 8]);
+    if (/\bhigh\b/.test(g.replace(/\bjunior high\b/g, " "))) ranges.push([9, 12]);
+    return ranges;
+  }
   function matchesGrade(s, grade) {
     if (!grade || grade === "all") return true;
-    var g = String(s.grades || "").toLowerCase();
-    var flat = g.replace(/[\s–—-]+/g, "");
-    if (grade === "elementary") {
-      return /\bprek\b|\bpre-?k\b|kindergarten|^k\b|grade[s]?(1|2|3|4|5)|\b(k|1|2|3|4|5)\b/.test(g)
-        || flat.indexOf("prek") !== -1 || flat.indexOf("kg") !== -1;
-    }
-    if (grade === "middle") return /6|7|8|middle/.test(g);
-    if (grade === "high") return /9|10|11|12|high/.test(g);
-    return true;
+    var band = GRADE_BANDS[grade];
+    if (!band) return true;
+    return gradeRanges(s.grades).some(function (r) { return r[0] <= band[1] && r[1] >= band[0]; });
   }
   function filter(schools, c) {
     c = c || {};
@@ -508,10 +535,10 @@
     var verified = showVerified(s);
     var banners = verified
       ? '<div class="claim-banner" id="schoolVerifiedBanner" style="background: var(--primary-soft); border-color: var(--primary);">'
-        + '<span style="font-size: 1.5rem;">✓</span><div style="flex:1;"><strong>Verified listing</strong><p>Confirm current details directly with the school.</p></div></div>'
+        + '<span style="font-size: 1.5rem;">✓</span><div class="claim-banner__text"><strong>Verified listing</strong><p>Confirm current details directly with the school.</p></div></div>'
       : (s.claimed ? "" : '<div class="claim-banner" id="schoolPreviewBanner">'
         + '<span style="font-size: 1.5rem;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>'
-        + '<div style="flex:1;"><strong>Is this your school?</strong><p>' + esc(s.name) + " can submit a claim request. Requests are reviewed manually by our team.</p></div>"
+        + '<div class="claim-banner__text"><strong>Is this your school?</strong><p>' + esc(s.name) + " can submit a claim request. Requests are reviewed manually by our team.</p></div>"
         + '<a id="schoolClaimLink" href="' + esc(links.claim) + '" class="btn btn--accent btn--sm">Claim this listing →</a></div>');
 
     var list = reviews == null ? "" : (reviews.length
@@ -587,7 +614,7 @@
     slug: slug, pagePath: pagePath, initials: initials, stateName: stateName, cityLine: cityLine,
     stats: stats, ratingsBySchool: ratingsBySchool, reviewSummary: reviewSummary, tuition: tuition,
     formatDay: formatDay, accreditationText: accreditationText, listingSource: listingSource,
-    matchesGrade: matchesGrade, filter: filter, sortDefault: sortDefault, sortBy: sortBy,
+    gradeRanges: gradeRanges, matchesGrade: matchesGrade, filter: filter, sortDefault: sortDefault, sortBy: sortBy,
     normalizeGrade: normalizeGrade, parseCriteria: parseCriteria, criteriaQuery: criteriaQuery, uniqueCities: uniqueCities,
     directoryCard: directoryCard, directoryCount: directoryCount, directoryEmpty: directoryEmpty,
     directoryError: directoryError, directoryLoading: directoryLoading,

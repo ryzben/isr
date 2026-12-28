@@ -13,11 +13,11 @@
   <meta property="og:url" content="https://www.islamicschoolreview.com/directory" />
   <meta property="og:title" content="School Directory — Islamic School Review" />
   <meta property="og:description" content="Browse Islamic school listings across the United States. Filter by state, city, and grade level." />
-  <meta property="og:image" content="https://www.islamicschoolreview.com/assets/og-image.svg" />
+  <meta property="og:image" content="https://www.islamicschoolreview.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="School Directory — Islamic School Review" />
   <meta name="twitter:description" content="Browse Islamic school listings across the United States. Filter by state, city, and grade level." />
-  <meta name="twitter:image" content="https://www.islamicschoolreview.com/assets/og-image.svg" />
+  <meta name="twitter:image" content="https://www.islamicschoolreview.com/assets/og-image.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -468,14 +468,18 @@
       .dir-search-bar .search-input-wrap { grid-column: 1 / -1; }
       .dir-search-bar .btn { grid-column: 1 / -1; }
       .result { grid-template-columns: 140px 1fr; }
+      .result__media { font-size: 2.1rem; }
+      .result__fav { top: 8px; right: 8px; }
       .result__side { display: none; }
       .map-layout { grid-template-columns: 1fr; height: auto; }
       .map-view { height: 360px; }
     }
     @media (max-width: 600px) {
       .dir-search-bar { grid-template-columns: 1fr; }
-      .result { grid-template-columns: 100px 1fr; }
+      .result { grid-template-columns: 100px 1fr; min-height: 164px; }
       .result__media { font-size: 1.8rem; }
+      /* The tile is small here: Save sits under it, so it never covers the logo or initials. */
+      .result__fav { top: calc(100% + 8px); right: auto; left: 50%; margin-left: -22px; width: 44px; height: 44px; }
     }
 
     .noscript-dir__title { font-size: 1.3rem; margin: 0 0 16px; }
@@ -589,7 +593,7 @@
      (assets/school-core.js) to re-render when filters change, without
      another request. If the server couldn't load the data, it tries once. -->
 <script type="module">
-  import { getSchools, getReviewRatings } from "./assets/schools-data.js?v=dec9593ff9";
+  import { getSchools, getReviewRatings } from "./assets/schools-data.js?v=4a9d16e10b";
 
   const CORE = globalThis.ISR_CORE;
   const form       = document.getElementById("dirSearch");

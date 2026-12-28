@@ -1,6 +1,6 @@
 // Build step for state and city pages. Runs on every Vercel build
 // (vercel.json "buildCommand") and by hand:
-//   node scripts/generate-seo-pages.mjs           bake fallback state links into templates/, print the page list
+//   node scripts/generate-seo-pages.mjs           refresh the fallback copies, print the page list
 //   node scripts/generate-seo-pages.mjs --check   print only, change nothing
 //
 // It reads every school from Supabase and works out which state and city pages
@@ -11,18 +11,20 @@
 // api/seo-page.mjs from the same data and the same code (listSeoPages), so they
 // are always current, even between builds. The directory also loads its
 // "Browse by state" links and state count live on the server. This script
-// only bakes a fallback copy of the state list into templates/home.html and
-// templates/directory.html (shown if live data fails) and reports the pages.
+// only refreshes the fallback copies, which are used only if live data fails:
+// the state list in templates/home.html and templates/directory.html, and the
+// school list in data/schools.json. It also reports the pages.
 // Nothing depends on a rebuild; there are no automatic deploys on data changes.
 //
-// Builds never fail because Supabase is unreachable: the templates then keep
-// their committed copy.
+// Builds never fail because Supabase is unreachable: the templates and
+// data/schools.json then keep their committed copy.
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchAllSchools } from "../api/_lib/data.mjs";
 import { listSeoPages, renderSitemap, schoolsWithoutStatePage } from "../api/_lib/school-page.mjs";
 import { core, fill } from "../api/_lib/pages.mjs";
+import { staticSchools } from "../api/_lib/static-copy.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK_ONLY = process.argv.includes("--check");
@@ -67,5 +69,13 @@ for (const name of ["home.html", "directory.html"]) {
   const html = await readFile(file, "utf8");
   if (!/<!--ssr:stateLinks-->[\s\S]*?<!--\/ssr:stateLinks-->/.test(html)) giveUp(`templates/${name} is missing its stateLinks slot; not updated.`);
   await writeFile(file, fill(html, "stateLinks", core.stateLinksList(schools)), "utf8");
+}
+// The published copy carries contact emails, as the live pages do. A copy made by
+// hand is committed to a public repository, so it leaves them out.
+if (schools.fromStaticCopy) {
+  console.warn("Supabase was unreachable: data/schools.json keeps its committed copy.");
+} else {
+  await writeFile(path.join(ROOT, "data", "schools.json"), staticSchools(schools, { email: ON_VERCEL }), "utf8");
+  console.log(`Wrote ${schools.length} schools to data/schools.json.`);
 }
 console.log(`Baked ${states.length} state links into templates/home.html and templates/directory.html.`);

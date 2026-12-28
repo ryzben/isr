@@ -127,6 +127,7 @@ const LISTING_CSS = `    .seo-content { max-width: 960px; margin: 0 auto; }
     .seo-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 16px; margin-top: 24px; }
     .seo-card { padding: 20px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface,#fff); }
     .seo-card h2,.seo-card h3 { margin-top: 0; }
+    .seo-list .seo-card h2 { font-size: 1.25rem; }
     .seo-details { display: grid; grid-template-columns: minmax(140px,1fr) 2fr; gap: 10px 20px; }
     .seo-details dt { font-weight: 600; color: var(--ink-soft); }
     .seo-details dd { margin: 0; overflow-wrap: anywhere; }
@@ -176,11 +177,11 @@ export function pageTemplate({ title, description, canonical, content, robots: r
   <meta property="og:url" content="${SITE}${canonical}" />
   <meta property="og:title" content="${safeTitle}" />
   <meta property="og:description" content="${safeDescription}" />
-  <meta property="og:image" content="${SITE}/assets/og-image.svg" />
+  <meta property="og:image" content="${SITE}/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${safeTitle}" />
   <meta name="twitter:description" content="${safeDescription}" />
-  <meta name="twitter:image" content="${SITE}/assets/og-image.svg" />
+  <meta name="twitter:image" content="${SITE}/assets/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
@@ -204,7 +205,9 @@ ${LISTING_CSS}
 `;
 }
 
-export function schoolCard(school) {
+// level: the heading level that follows the page around the card (3 under an h2,
+// 2 on city pages, where the cards come straight after the h1).
+export function schoolCard(school, level = 3) {
   const schoolPath = `/${schoolPagePath(school.id)}`;
   const location = [school.city, school.state].filter(Boolean).join(", ");
   const details = [
@@ -212,7 +215,7 @@ export function schoolCard(school) {
     school.description ? `<p>${escapeHtml(school.description)}</p>` : "",
   ].filter(Boolean);
   return `<article class="seo-card">
-    <h3><a href="${schoolPath}">${escapeHtml(school.name)}</a></h3>
+    <h${level}><a href="${schoolPath}">${escapeHtml(school.name)}</a></h${level}>
     <p class="muted">${escapeHtml(location)}</p>
 ${details.length ? `    ${details.join("\n    ")}\n` : ""}    <a class="btn btn--ghost btn--sm" href="${schoolPath}">View listing</a>
   </article>`;
@@ -309,7 +312,7 @@ export function renderProfilePage(school, template) {
   const t = escapeHtml(title);
   const d = escapeHtml(description);
   const u = escapeHtml(url);
-  const img = escapeHtml(cover ? cover.url : `${SITE}/assets/og-image.svg`);
+  const img = escapeHtml(cover ? cover.url : `${SITE}/assets/og-image.png`);
 
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
@@ -386,7 +389,7 @@ export function renderNotFoundPage({
 
 export const CORE_SITEMAP_PATHS = [
   "/", "/directory", "/about", "/blog", "/blog-post", "/contact", "/claim",
-  "/add-school", "/jobs", "/post-a-job", "/privacy", "/terms",
+  "/add-school", "/compare", "/membership", "/jobs", "/post-a-job", "/privacy", "/terms",
 ];
 
 // Only the 50 states + DC get pages, and only while they have a school: a
@@ -436,7 +439,7 @@ export function renderStatePage(state, groups) {
   const cities = [...groups.byCity.values()].filter((item) => item.state === state)
     .sort((a, b) => a.city.localeCompare(b.city));
   const cityLinks = cities.map((item) => `<li><a href="/cities/${state}/${schoolSlug(item.city)}">${escapeHtml(item.city)}</a></li>`).join("");
-  const schoolLinks = records.slice().sort(byName).map(schoolCard).join("");
+  const schoolLinks = records.slice().sort(byName).map((s) => schoolCard(s)).join("");
   const canonical = info.path;
   const content = `${renderBreadcrumb(info.breadcrumb)}
     <span class="eyebrow">Browse by state</span>
@@ -459,7 +462,7 @@ export function renderCityPage(key, groups) {
   const info = usStates.get(item.state);
   const stateName = info.name;
   const canonical = `/cities/${key}`;
-  const schoolLinks = item.schools.slice().sort(byName).map(schoolCard).join("");
+  const schoolLinks = item.schools.slice().sort(byName).map((s) => schoolCard(s, 2)).join("");
   const content = `${renderBreadcrumb([...info.breadcrumb, { label: item.city, href: canonical }])}
     <span class="eyebrow">Browse by city</span>
     <h1>Islamic schools in ${escapeHtml(item.city)}, ${escapeHtml(stateName)}</h1>

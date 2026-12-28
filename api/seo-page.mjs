@@ -30,6 +30,14 @@ function loadNotFoundHtml() {
   return notFoundPromise;
 }
 
+function unavailable(res) {
+  return send(res, 503, CACHE_NONE, renderNotFoundPage({
+    heading: "This page is temporarily unavailable",
+    lede: "Please try again in a minute.",
+    title: "Temporarily unavailable | Islamic School Review",
+  }));
+}
+
 async function notFound(res, what) {
   const html = (await loadNotFoundHtml()) || renderNotFoundPage({
     heading: `We couldn't find that ${what}`,
@@ -72,10 +80,7 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error(`seo-page: could not load schools for ${kind}:`, err);
     if (kind === "sitemap") return send(res, 503, CACHE_NONE, "Sitemap temporarily unavailable\n", "text/plain; charset=utf-8");
-    return send(res, 503, CACHE_NONE, renderNotFoundPage({
-      heading: "This page is temporarily unavailable",
-      lede: "Please try again in a minute.",
-    }));
+    return unavailable(res);
   }
 
   if (kind === "sitemap") {
@@ -87,7 +92,10 @@ export default async function handler(req, res) {
     ? renderStatePage(code, groups)
     : renderCityPage(`${code}/${city}`, groups);
   // No school in this state/city: no page.
-  if (!page) return notFound(res, kind);
+  if (!page) {
+    // The static copy can be older than a new school, so it can't rule a page out.
+    return schools.fromStaticCopy ? unavailable(res) : notFound(res, kind);
+  }
   if (state !== code) return redirect(res, page.canonical);
   return send(res, 200, CACHE_FOUND, page.html);
 }

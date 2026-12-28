@@ -1,5 +1,25 @@
 [
   {
+    "id": "al-arqam-islamic-school",
+    "name": "Al-Arqam Islamic School",
+    "city": "Sacramento",
+    "state": "CA",
+    "website": "https://www.alarqamislamicschool.org",
+    "grades": "PreK–12",
+    "description": "PreK–12 Islamic school in Sacramento offering academics alongside Quran, Arabic, and Islamic studies.",
+    "photo_url": "https://www.alarqamislamicschool.org/pics/header_logo.png",
+    "photos": [
+      {
+        "alt": "Al-Arqam Islamic School logo",
+        "url": "https://www.alarqamislamicschool.org/pics/header_logo.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T02:58:41.685594+00:00"
+  },
+  {
     "id": "al-furqan-academy",
     "name": "Al-Furqan Academy",
     "city": "Jacksonville",
@@ -10,22 +30,608 @@
     "grades": "PreK–12",
     "tuition_range": "$9,300/yr",
     "description": "Founded in 1997 by members of the Islamic Center of Northeast Florida (ICNEF). Serves 270+ students from PreK through grade 12 with an integrated Islamic and SAVVAS-aligned academic program.",
-    "photo_url": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=70",
-    "verified": true
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/1796062916789_image.png",
+    "photos": [
+      {
+        "alt": "Students in an Islamic studies class at Al-Furqan Academy",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/1796062916789_image.png"
+      }
+    ],
+    "verified": true,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-11-30T18:28:55.482191+00:00"
   },
   {
-    "id": "universal-academy-of-florida",
-    "name": "Universal Academy of Florida",
+    "id": "al-ghazaly-school",
+    "name": "Al-Ghazaly School",
+    "city": "Wayne",
+    "state": "NJ",
+    "address": "970 Black Oak Ridge Rd, Wayne, NJ 07470",
+    "website": "https://iefschools.org/al-ghazaly",
+    "grades": "7–12",
+    "description": "Al-Ghazaly Jr/Sr High School, founded in 1984, is one of the oldest Islamic high schools in the US. Run by the Islamic Education Foundation of NJ, it serves grades 7–12 with college-preparatory academics and Islamic studies.",
+    "photo_url": "https://images.squarespace-cdn.com/content/v1/5fa7f289ae329e7a2ea88e74/1604843179620-ON4C6M2BV90IBUTFIKE0/IEF+LOGO700.png",
+    "photos": [
+      {
+        "alt": "Al-Ghazaly School logo",
+        "url": "https://images.squarespace-cdn.com/content/v1/5fa7f289ae329e7a2ea88e74/1604843179620-ON4C6M2BV90IBUTFIKE0/IEF+LOGO700.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-08T18:41:33.982062+00:00"
+  },
+  {
+    "id": "al-haqq-foundation-academy-indianapolis",
+    "name": "Al-Haqq Foundation Academy & Daycare",
+    "city": "Indianapolis",
+    "state": "IN",
+    "address": "5526 Georgetown Rd, Indianapolis, IN 46254",
+    "phone": "(317) 929-1700",
+    "website": "https://www.ahfaindy.org",
+    "grades": "PreK–12",
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8), High School (9–12), Hifz Program, Arabic Language, Islamic Studies, After-school, Summer Program",
+    "description": "Al-Haqq Foundation Academy in Indianapolis offers early learning from 12 months, elementary (K–5) and middle and high school (6–12), with an Indiana-approved core curriculum alongside Arabic, Islamic studies and Hifz. Its mission is to educate, empower and challenge students to reach their full potential as individuals, citizens and leaders while keeping their Muslim identity.",
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1797611427122_2.jpg",
+    "photos": [
+      {
+        "alt": "Al-Haqq Foundation Academy logo",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1797611427122_2.jpg",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-18); address, phone and grades checked against school website",
+    "last_checked": "2026-12-19",
+    "created_at": "2026-12-19T00:08:47.328764+00:00",
+    "updated_at": "2026-12-23T16:43:11.161709+00:00"
+  },
+  {
+    "id": "al-iman-school",
+    "name": "Al-Iman School",
+    "city": "Queens",
+    "state": "NY",
+    "grades": "PreK–12",
+    "description": "Islamic school serving the Queens community with a PreK–12 program in academics, Quran, Arabic, and Islamic studies.",
+    "photo_url": "https://al-imanschool.org/wp-content/uploads/2023/10/new-logo-aliman.jpg",
+    "photos": [
+      {
+        "alt": "Al-Iman School logo",
+        "url": "https://al-imanschool.org/wp-content/uploads/2023/10/new-logo-aliman.jpg",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-07T17:08:35.354919+00:00"
+  },
+  {
+    "id": "al-noor-school",
+    "name": "Al-Noor School",
+    "city": "Brooklyn",
+    "state": "NY",
+    "address": "675 4th Ave, Brooklyn, NY 11232",
+    "phone": "(718) 768-7181",
+    "website": "https://www.alnoornyc.org",
+    "grades": "PreK–12",
+    "description": "Established PreK–12 Islamic school in Brooklyn, New York providing a full academic program with Quran and Islamic studies.",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Al-Noor_School_4th_Av_sun_jeh.jpg/960px-Al-Noor_School_4th_Av_sun_jeh.jpg",
+    "photos": [
+      {
+        "alt": "Front view of the Al-Noor School building on 4th Avenue, Brooklyn",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Al-Noor_School_4th_Av_sun_jeh.jpg/960px-Al-Noor_School_4th_Av_sun_jeh.jpg"
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T03:05:29.149379+00:00"
+  },
+  {
+    "id": "al-nur-school-houston",
+    "name": "Al Nur School",
+    "city": "Houston",
+    "state": "TX",
+    "address": "15203 Bellaire Blvd, Houston, TX 77083",
+    "phone": "(888) 885-6688",
+    "website": "https://alnurschool.com",
+    "grades": "PreK–5",
+    "programs": "PreK / VPK, Elementary (K–5), Hifz Program, Arabic Language, Islamic Studies",
+    "description": "Al Nur School is an educational institution in Houston, Texas, dedicated to providing quality education and fostering a love for learning in students, with personalized attention, low student-to-teacher ratios, and innovative teaching methods. Its focus is educating students in Islamic and academic studies with high standards, in an Islamic environment where young Muslims can thrive.",
+    "photo_url": "https://alnurschool.com/images/logo.png",
+    "photos": [
+      {
+        "alt": "Al Nur School logo",
+        "url": "https://alnurschool.com/images/logo.png"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-11); checked against the school website",
+    "last_checked": "2026-12-11",
+    "created_at": "2026-12-11T21:06:52.785758+00:00",
+    "updated_at": "2026-12-11T21:06:52.785758+00:00"
+  },
+  {
+    "id": "al-tahoor-quran-institute",
+    "name": "Al Tahoor Quran Institute",
+    "city": "Plano",
+    "state": "TX",
+    "phone": "9452060906",
+    "website": "https://altahoorquraninstitute.com",
+    "description": "Al Tahoor Quran Institute provides online Quran classes for kids and adults, offering Quran reading, Noorani Qaida, Tajweed, recitation, memorization, and Islamic studies through convenient online learning.\n",
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1794595644463_1.jpeg",
+    "verified": false,
+    "source": "School submission via /add-school (2026-11-13)",
+    "last_checked": "2026-11-24",
+    "created_at": "2026-11-24T22:15:07.501706+00:00",
+    "updated_at": "2026-12-10T01:08:34.430618+00:00"
+  },
+  {
+    "id": "alazhar-school",
+    "name": "Alazhar School",
+    "city": "Tamarac",
+    "state": "FL",
+    "address": "7201 W McNab Rd, Tamarac, FL 33321",
+    "phone": "(954) 722-1555",
+    "website": "https://www.alazharschool.net",
+    "grades": "PreK–8",
+    "description": "Broward-area PreK–8 Islamic school serving 223 students with integrated Quran and Arabic programs.",
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T03:10:09.279386+00:00"
+  },
+  {
+    "id": "american-youth-academy",
+    "name": "American Youth Academy",
     "city": "Tampa",
     "state": "FL",
-    "address": "6801 Orient Rd, Tampa, FL 33610",
-    "phone": "(813) 664-0695",
-    "website": "https://uaftampa.org",
+    "address": "5905 E 130th Ave, Tampa, FL 33617",
+    "phone": "(813) 987-9282",
+    "website": "https://www.ayatampa.org",
     "grades": "PreK–12",
-    "tuition_range": "Up to $13,820/yr",
-    "description": "One of the largest Islamic schools in Florida, serving Daycare through grade 12. Accredited by Cognia (including Cognia STEM), FCIS, CISNA, and FKC with 830+ students.",
-    "photo_url": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=70",
-    "verified": true
+    "tuition_range": "From $10,500/yr",
+    "description": "The only IB World School among Florida's Islamic schools, offering the IB Diploma Programme to grades 11–12 with accreditation by FCIS and SACS-CASI.",
+    "photo_url": "https://www.ayatampa.org/editoruploads/images/Logos/logo.png",
+    "photos": [
+      {
+        "alt": "American Youth Academy logo",
+        "url": "https://www.ayatampa.org/editoruploads/images/Logos/logo.png",
+        "logo": true
+      }
+    ],
+    "verified": true,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T03:00:48.835781+00:00"
+  },
+  {
+    "id": "arqams-academy",
+    "name": "Arqams Academy",
+    "city": "Saint Petersburg",
+    "state": "FL",
+    "phone": "(727) 592-2149",
+    "website": "https://arqamsacademy.org/",
+    "grades": "PreK–12",
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8), High School (9–12), Arabic Language, Islamic Studies",
+    "description": "Delivering high-quality education grounded in Islamic teachings and academic excellence — nurturing future leaders of character, compassion, and purpose. Arqam’s Academy is committed to the holistic development of every student — intellectually, spiritually, socially, and emotionally. We blend rigorous academics with a deep understanding and love of Islam, preparing students to thrive in their personal and professional lives while making meaningful contributions to society.",
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1795530899327_1.jpg",
+    "photos": [
+      {
+        "alt": "Arqam's Academy logo: an open book with three graduates and the motto \"Empowering Minds to Empower the World\"",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1795530899327_1.jpg",
+        "logo": true
+      },
+      {
+        "alt": "A student reads aloud to classmates seated in the prayer hall",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1795530899345_2.jpg"
+      },
+      {
+        "alt": "A student and a teacher with a model rocket in a classroom",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1795530899345_3.jpg"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-11-24)",
+    "last_checked": "2026-11-24",
+    "created_at": "2026-11-24T22:14:28.411431+00:00",
+    "updated_at": "2026-12-10T01:08:34.430618+00:00"
+  },
+  {
+    "id": "austin-peace-academy",
+    "name": "Austin Peace Academy",
+    "city": "Austin",
+    "state": "TX",
+    "address": "5110 Manor Rd, Austin, TX 78723",
+    "phone": "(512) 926-1737",
+    "website": "https://www.apacademy.org",
+    "grades": "PreK–12",
+    "description": "Austin's full-time Islamic school serving PreK through 12th grade with integrated Quran, Arabic, and Islamic studies.",
+    "photo_url": "https://www.apacademy.org/wp-content/uploads/2020/06/apa-logo-300x227.jpg",
+    "photos": [
+      {
+        "alt": "Austin Peace Academy logo",
+        "url": "https://www.apacademy.org/wp-content/uploads/2020/06/apa-logo-300x227.jpg",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T03:10:09.279386+00:00"
+  },
+  {
+    "id": "bayaan-academy",
+    "name": "Bayaan Academy",
+    "city": "Temple Terrace",
+    "state": "FL",
+    "address": "10917 N. 56th Street, Temple Terrace, FL 33617",
+    "phone": "(813) 442-4539",
+    "website": "https://bayaanacademy.org",
+    "grades": "K–12",
+    "tuition_range": "$12,700–$14,700/yr",
+    "description": "Islamic magnet school north of Tampa with special emphasis on Quran tajweed, memorization, and Arabic. Serves ~200 students K–12.",
+    "photo_url": "https://irp.cdn-website.com/d60665c3/dms3rep/multi/opt/Transparent+logo-1920w.png",
+    "photos": [
+      {
+        "alt": "Bayaan Academy logo",
+        "url": "https://irp.cdn-website.com/d60665c3/dms3rep/multi/opt/Transparent+logo-1920w.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T01:56:51.478357+00:00"
+  },
+  {
+    "id": "bright-horizons-academy",
+    "name": "Bright Horizons Academy",
+    "city": "Melbourne",
+    "state": "FL",
+    "address": "554 E Florida Ave, Melbourne, FL 32901",
+    "phone": "(321) 312-1663",
+    "website": "https://www.brighthorizonsacademy.org/",
+    "grades": "PreK–8",
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8)",
+    "description": "Bright Horizon Academy is a Private Islamic academic institution in the area, built with the mission to provide academic excellence in an Islamic environment. While the primary focus is to provide excellent education, the school recognizes the vital importance of providing guidance and creating a culture of learning about and loving Islam at an early age. It is a place where a child can develop an invaluable sense of self-worth, pride, and cultural identity as a Muslim in a vibrant, well-rounded educational environment.",
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1796049334518_1.jpg",
+    "photos": [
+      {
+        "alt": "Photo of Bright Horizons Academy",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1796049334518_1.jpg"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-11-30)",
+    "last_checked": "2026-11-30",
+    "created_at": "2026-11-30T17:53:57.480637+00:00",
+    "updated_at": "2026-12-10T01:08:34.430618+00:00"
+  },
+  {
+    "id": "brighter-horizons-academy",
+    "name": "Brighter Horizons Academy",
+    "city": "Garland",
+    "state": "TX",
+    "website": "https://www.bhaprep.org",
+    "grades": "PreK–12",
+    "description": "One of the largest Islamic schools in Texas, serving PreK–12 in the Dallas/Garland area with a strong academic reputation.",
+    "photo_url": "https://www.bhaprep.org/wp-content/uploads/2022/01/bha-logo-website.png",
+    "photos": [
+      {
+        "alt": "Brighter Horizons Academy logo",
+        "url": "https://www.bhaprep.org/wp-content/uploads/2022/01/bha-logo-website.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T02:03:34.77841+00:00"
+  },
+  {
+    "id": "burhan-academy-elgin",
+    "name": "Burhan Academy",
+    "city": "Elgin",
+    "state": "IL",
+    "address": "350 Park St, Elgin, IL 60120",
+    "phone": "(815) 900-9988",
+    "website": "https://www.burhanacademy.us",
+    "grades": "PreK–8",
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8), Hifz Program, Arabic Language, Islamic Studies, After-school, Summer Program",
+    "description": "Burhan Academy in Elgin, Illinois, joins strong academics with Islamic values, knowledge and character. Its goal is to help students thrive academically, spiritually, physically and morally, and grow into compassionate leaders, guided by dedicated teachers. Programs include Hifz, Arabic and Islamic studies.",
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1797572155186_2.jpeg",
+    "photos": [
+      {
+        "alt": "Burhan Academy campus building",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1797572155186_2.jpeg"
+      },
+      {
+        "alt": "Burhan Academy campus building exterior",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1797572155187_3.jpeg"
+      },
+      {
+        "alt": "Aerial view of the Burhan Academy campus",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1797572155185_1.jpeg"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-18); address and phone checked against school website (site says K–12 long term; 2025–26 registration PreK–8)",
+    "last_checked": "2026-12-19",
+    "created_at": "2026-12-19T00:08:47.328764+00:00",
+    "updated_at": "2026-12-23T16:43:11.161709+00:00"
+  },
+  {
+    "id": "clara-mohammed-school-of-miami",
+    "name": "Clara Mohammed School of Miami",
+    "city": "Miami",
+    "state": "FL",
+    "address": "5245 NW 7th Ave, Miami, FL 33127",
+    "phone": "(305) 757-8741",
+    "website": "https://claramohammedschool.org",
+    "grades": "K–8",
+    "description": "One of the oldest private schools in Florida, founded in 1930. Intimate K–8 Islamic school aligned with Miami-Dade district standards serving ~40 students at Masjid Al-Ansar.",
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T03:10:09.279386+00:00"
+  },
+  {
+    "id": "darul-ahnaf-new-york",
+    "name": "Darul Ahnaf New York",
+    "city": "Bronx",
+    "state": "NY",
+    "address": "3091 Decatur Ave, Bronx, NY 10467",
+    "phone": "(646) 961-6353",
+    "website": "https://darulahnaf.org",
+    "grades": "1–12",
+    "programs": "Hifz Program, Islamic Studies, After-school, Weekend Maktab",
+    "tuition_range": "Full-time hifz $6,000/yr; maktab $100/mo",
+    "description": "Darul Ahnaf New York is a Masjid and Madrasa in the Norwood neighborhood of the Bronx, serving the community as a 501(c)(3) nonprofit since 2021. Programs include a Full-Time Hifz (Qur'an memorization) School with integrated academics, Part-Time and Weekend Hifz, After-School Maktab (Mon-Thu), After-School Maktab + Homework Assistance, Weekend Maktab (morning and afternoon sessions), and an Online Qur'an course, with boys' and girls' sections where applicable. Grades: Full-Time Hifz 3–5, After-School Maktab 1–7, Weekend Maktab 1–12.",
+    "photo_url": "https://darulahnaf.org/wp-content/uploads/2024/12/cropped-cropped-Darul-Ahnaf-Logo-2024.png",
+    "photos": [
+      {
+        "alt": "Darul Ahnaf New York logo",
+        "url": "https://darulahnaf.org/wp-content/uploads/2024/12/cropped-cropped-Darul-Ahnaf-Logo-2024.png"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-15); address, phone and programs checked against the school website",
+    "last_checked": "2026-12-26",
+    "created_at": "2026-12-15T21:16:48.468401+00:00",
+    "updated_at": "2026-12-27T00:50:39.261003+00:00"
+  },
+  {
+    "id": "darul-arqam-school",
+    "name": "Darul Arqam School",
+    "city": "Houston",
+    "state": "TX",
+    "address": "11815 Adel Rd, Houston, TX 77067",
+    "phone": "(281) 583-1984",
+    "website": "https://www.darularqamschools.org",
+    "grades": "PreK–12",
+    "description": "One of Houston's largest Islamic school networks, operating multiple campuses across Greater Houston and serving PreK–12.",
+    "photo_url": "https://www.darularqamschools.org/uploads/4/9/7/3/49736333/published/dua-north_1.png",
+    "photos": [
+      {
+        "alt": "Darul Arqam Academy logo",
+        "url": "https://www.darularqamschools.org/uploads/4/9/7/3/49736333/published/dua-north_1.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T03:10:09.279386+00:00"
+  },
+  {
+    "id": "darussalam-seminary-lombard",
+    "name": "DarusSalam Seminary",
+    "city": "Lombard",
+    "state": "IL",
+    "address": "21W525 North Ave, Lombard, IL 60148",
+    "phone": "(630) 360-2373",
+    "website": "https://masjidds.org/seminary/",
+    "grades": "PreK–5, 9–12",
+    "programs": "PreK / VPK, Elementary (K–5), High School (9–12), Hifz Program, Arabic Language, Islamic Studies, After-school, Summer Program",
+    "description": "DarusSalam Seminary at Masjid DarusSalam in Lombard, Illinois, offers Islamic education for students of all ages. Its programs include Qur'an memorization (Tahfiz), Arabic and Islamic studies, an integrated high school program (Tadris), higher Islamic studies (Takmil), a Tajwid and Tarbiyah after-school program, a weekend Islamic studies program and a summer Arabic program.",
+    "photo_url": "https://masjidds.org/wp-content/uploads/2025/12/ds_masjid_logo_no_bg_Rectangle-Export.png",
+    "photos": [
+      {
+        "alt": "Masjid DarusSalam logo",
+        "url": "https://masjidds.org/wp-content/uploads/2025/12/ds_masjid_logo_no_bg_Rectangle-Export.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-20); phone and programs checked against masjidds.org/seminary; address from Masjid DarusSalam public listing; grades from form",
+    "last_checked": "2026-12-20",
+    "created_at": "2026-12-20T21:54:58.798988+00:00",
+    "updated_at": "2026-12-23T16:43:11.161709+00:00"
+  },
+  {
+    "id": "dini-ilm",
+    "name": "Dini Ilm",
+    "city": "Arlington",
+    "state": "TX",
+    "phone": "+92 335 8889995",
+    "website": "https://diniilm.com",
+    "programs": "Hifz Program, Arabic Language, Islamic Studies, After-school",
+    "description": "Dini Ilm is an online Quran academy offering live one-to-one Quran, Noorani Qaida, Tajweed, Hifz and Islamic Studies classes for children and adults. Classes are taught by ijazah-certified male and female teachers, are fully monitored, and start with a free 3-day trial. Founded in 2018, Dini Ilm has its main branch in Islamabad, Pakistan and a branch in Arlington, Texas, USA. Classes are held live online, scheduled in US time zones, and available worldwide.",
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1796226189618_1.png",
+    "photos": [
+      {
+        "alt": "Photo of Dini Ilm",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1796226189618_1.png"
+      },
+      {
+        "alt": "Photo of Dini Ilm",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1796226189633_2.png"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-02)",
+    "last_checked": "2026-12-04",
+    "created_at": "2026-12-04T00:18:51.291597+00:00",
+    "updated_at": "2026-12-10T01:08:34.430618+00:00"
+  },
+  {
+    "id": "good-tree-academy",
+    "name": "Good Tree Academy",
+    "city": "Plano",
+    "state": "TX",
+    "address": "3600 K Ave, Plano, TX 75074",
+    "phone": "(972) 836-6322",
+    "website": "https://goodtreeacademy.org",
+    "grades": "PreK–8",
+    "description": "PreK–8 Islamic school in Plano, TX combining academic rigor with Islamic studies, Quran, and Arabic.",
+    "photo_url": "https://goodtreeacademy.org/images/2023/09/27/school-front-slider.jpg",
+    "photos": [
+      {
+        "alt": "Front entrance of the Good Tree Academy building",
+        "url": "https://goodtreeacademy.org/images/2023/09/27/school-front-slider.jpg"
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T03:10:09.279386+00:00"
+  },
+  {
+    "id": "granada-islamic-school",
+    "name": "Granada Islamic School",
+    "city": "Santa Clara",
+    "state": "CA",
+    "website": "https://granadaschool.org",
+    "grades": "PreK–12",
+    "description": "PreK–12 Islamic school in California's South Bay, serving the Bay Area Muslim community with an integrated academic and Islamic curriculum.",
+    "photo_url": "https://granadaschool.org/assets/gis-logo-colored.12ea8af6.png",
+    "photos": [
+      {
+        "alt": "Granada Islamic School logo",
+        "url": "https://granadaschool.org/assets/gis-logo-colored.12ea8af6.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T02:03:34.77841+00:00"
+  },
+  {
+    "id": "guidance-academy-grand-rapids",
+    "name": "Guidance Academy",
+    "city": "Grand Rapids",
+    "state": "MI",
+    "address": "3972 Rowland Ave SE, Grand Rapids, MI 49546",
+    "phone": "(616) 301-0110",
+    "website": "https://www.islamicschoolgr.org",
+    "grades": "PreK–7",
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8)",
+    "description": "Guidance Academy is West Michigan's premier private Islamic school, delivering the best in both secular and religious education for students in grades PreK-7. Our nurturing community helps children grow in knowledge, character, and faith. Students study all core curriculum subjects alongside daily lessons in Quran, Arabic and Islamic Studies.",
+    "photo_url": "https://images.squarespace-cdn.com/content/v1/66b75d90b663fe4e45f3cfb2/c84ad725-5472-4662-9c6d-0f84bba3e962/1.png?format=1000w",
+    "photos": [
+      {
+        "alt": "Guidance Academy logo",
+        "url": "https://images.squarespace-cdn.com/content/v1/66b75d90b663fe4e45f3cfb2/c84ad725-5472-4662-9c6d-0f84bba3e962/1.png?format=1000w",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-16); address and phone checked against the school website (site lists PreK–5/6, form says PreK–7); submitted photos not used (could not be checked)",
+    "last_checked": "2026-12-16",
+    "created_at": "2026-12-16T17:04:07.220637+00:00",
+    "updated_at": "2026-12-23T16:43:11.161709+00:00"
+  },
+  {
+    "id": "hamd-institute",
+    "name": "Hamd Institute",
+    "city": "Houston",
+    "state": "TX",
+    "address": "17250 Coventry Park Dr, Houston, TX 77084",
+    "phone": "(281) 656-8607",
+    "website": "https://www.hamdinstitute.org/",
+    "grades": "3–12",
+    "programs": "Elementary (K–5), Middle School (6–8), High School (9–12), Hifz Program, Islamic Studies, After-school, Summer Program",
+    "description": "Hamd Institute strives to be not only a place of learning for people of all ages, but a space where the community comes together to seek the remembrance and pleasure of our Creator through lectures, engaging programs, and meaningful gatherings.\n\nOur educational philosophy is to provide our students with a foundation in Islamic education, followed by a detailed, comprehensive, and secular understanding, rooted in a faith-centered mindset, so they can demonstrate values and morals that convey compassion in their homes, workplaces, and communities.\n\nThe experienced Hifdh, Alimiyyah, and Academic team here at Hamd Institute are committed to supporting our students, their families, and by extension, our community. We create and innovate curriculum for all of our programs, collaborating with religious leaders, and maintaining the rigour for students to master their learning outcomes.",
+    "photo_url": "https://images.squarespace-cdn.com/content/v1/628f0e5b051654193528eade/2ca10a9c-4630-459d-a000-2afd59878858/Group+5665.png?format=1500w",
+    "photos": [
+      {
+        "alt": "Hamd Institute building in Houston",
+        "url": "https://images.squarespace-cdn.com/content/v1/628f0e5b051654193528eade/2ca10a9c-4630-459d-a000-2afd59878858/Group+5665.png?format=1500w"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-07)",
+    "last_checked": "2026-12-07",
+    "created_at": "2026-12-07T16:43:39.282528+00:00",
+    "updated_at": "2026-12-10T01:08:34.430618+00:00"
+  },
+  {
+    "id": "harmony-academy",
+    "name": "Harmony Academy",
+    "city": "Cambridge",
+    "state": "MA",
+    "address": "5 Cadbury Road, Cambridge, MA 02140",
+    "website": "https://harmonyma.org/",
+    "grades": "Preschool–3",
+    "programs": "PreK / VPK, Elementary (K–5), Arabic Language, Islamic Studies, After-school",
+    "description": "Harmony Academy is an Islamic micro school in Cambridge, Massachusetts, founded in 2023 by parents. Small classes combine Science of Reading–aligned phonics, mastery-based math and a project-based international curriculum, with Arabic from Preschool, Quran recitation and memorization, and Islamic studies woven through the day. The school serves Preschool through Grade 3 and is adding one grade each year through Grade 6.",
+    "photo_url": "https://harmonyma.org/wp-content/uploads/2023/08/FINAL-LOGO-300x300.png",
+    "photos": [
+      {
+        "alt": "Harmony Academy logo",
+        "url": "https://harmonyma.org/wp-content/uploads/2023/08/FINAL-LOGO-300x300.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-09); checked against the school website",
+    "source_url": "https://harmonyma.org/",
+    "last_checked": "2026-12-09",
+    "created_at": "2026-12-10T00:06:52.684755+00:00",
+    "updated_at": "2026-12-10T01:08:47.660215+00:00"
+  },
+  {
+    "id": "hisar-academy-northridge",
+    "name": "Hisar Academy",
+    "city": "Northridge",
+    "state": "CA",
+    "address": "17330 Gresham St, Northridge, CA 91325",
+    "phone": "(310) 849-7715",
+    "website": "https://hisaracademy.org",
+    "grades": "5–12",
+    "programs": "Hifz Program, Islamic Studies, Arabic Language, Summer Program",
+    "description": "Hisar Academy is an Islamic boarding madrasah in Northridge, run by the United American Muslim Association. It focuses on Qur'an memorization (Hifz), Islamic studies and Islamic character for students aged about 10 to 18. Its full-time Hifz program is boarding, and its Islamic studies and academics program (August to June, grades 5–12) is day or boarding. Students take their regular academic classes through California Virtual Academies, a free online public school. A summer Qur'an camp runs in June and July.",
+    "photo_url": "https://hisaracademy.org/img/uama-logo.f3vum43zth.webp",
+    "photos": [
+      {
+        "alt": "UAMA logo, parent organization of Hisar Academy",
+        "url": "https://hisaracademy.org/img/uama-logo.f3vum43zth.webp",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "Invitation reply by email (2026-12-15); listed as in-person madrasah on AB's OK (2026-12-19); address, phone, grades and programs checked against hisaracademy.org",
+    "last_checked": "2026-12-19",
+    "created_at": "2026-12-19T12:41:43.010515+00:00",
+    "updated_at": "2026-12-23T16:43:11.161709+00:00"
+  },
+  {
+    "id": "hudson-valley-islamic-school",
+    "name": "Hudson Valley Islamic School",
+    "city": "Mohegan Lake",
+    "state": "NY",
+    "address": "3680 Lexington Ave, Mohegan Lake, NY 10547",
+    "phone": "(914) 528-1626",
+    "website": "https://hudsonvalleyislamicschool.org",
+    "grades": "PreK–4",
+    "programs": "PreK / VPK, Elementary (K–5), Arabic Language, Islamic Studies",
+    "description": "Hudson Valley Islamic School is committed to providing a high-quality education in a respectful and inclusive environment. We are dedicated to student achievement, academic excellence, along with character and spiritual growth, while fostering respect for cultural and Islamic values. Our diverse community of students and staff is united by shared principles, creating a safe space where families feel confident, supported, and secure.",
+    "photo_url": "https://img1.wsimg.com/isteam/ip/53e97eeb-f73c-4e1a-9d87-8391453eb817/blob-545a873.png",
+    "photos": [
+      {
+        "alt": "Hudson Valley Islamic School logo",
+        "url": "https://img1.wsimg.com/isteam/ip/53e97eeb-f73c-4e1a-9d87-8391453eb817/blob-545a873.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-16) after invitation; address, email and grades checked against the school website",
+    "last_checked": "2026-12-16",
+    "created_at": "2026-12-16T16:02:35.580733+00:00",
+    "updated_at": "2026-12-23T16:43:11.161709+00:00"
   },
   {
     "id": "ibn-seena-academy",
@@ -38,8 +644,62 @@
     "grades": "PreK–12",
     "tuition_range": "~$5,250/yr",
     "description": "Central Florida Islamic school offering academics alongside Arabic, Quran, and Islamic studies from PreK through grade 12.",
-    "photo_url": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=70",
-    "verified": true
+    "photo_url": "https://isacademy.net/images/logo-wide.png",
+    "photos": [
+      {
+        "alt": "Ibn Seena Academy logo",
+        "url": "https://isacademy.net/images/logo-wide.png",
+        "logo": true
+      }
+    ],
+    "verified": true,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-11-30T18:10:07.169293+00:00"
+  },
+  {
+    "id": "ilm-academy",
+    "name": "ILM Academy",
+    "city": "Houston",
+    "state": "TX",
+    "address": "1209 Conrad Sauer Dr, Houston, TX 77043",
+    "phone": "(713) 464-4720",
+    "website": "https://ilmacademy.org",
+    "grades": "PreK–12",
+    "description": "Full-time Islamic school in Houston serving PreK–12 with integrated Islamic studies alongside state-aligned academics.",
+    "photo_url": "https://ilmacademy.org/wp-content/themes/ilm-academy/images/logo-ilm-academy.png",
+    "photos": [
+      {
+        "alt": "ILM Academy logo",
+        "url": "https://ilmacademy.org/wp-content/themes/ilm-academy/images/logo-ilm-academy.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-06-21T20:25:25.556204+00:00",
+    "updated_at": "2026-12-25T03:10:09.279386+00:00"
+  },
+  {
+    "id": "islamic-school-of-columbia-mo",
+    "name": "Islamic School of Columbia-MO",
+    "city": "Columbia",
+    "state": "MO",
+    "address": "408 Locust St, Columbia, MO",
+    "website": "https://www.theiscm.net",
+    "grades": "K–7",
+    "programs": "Elementary (K–5), Middle School (6–8), Arabic Language, Islamic Studies",
+    "description": "We currently have students from 14 different countries enrolled in our school. We have small classroom sizes and a lot of teacher and student 1-1 ratio. We have teachers from all over the world as part of our family.",
+    "photo_url": "https://www.theiscm.net/uploads/3/7/6/2/37629159/published/iscm-logo.png?1727325849",
+    "photos": [
+      {
+        "alt": "Islamic School of Columbia-MO logo",
+        "url": "https://www.theiscm.net/uploads/3/7/6/2/37629159/published/iscm-logo.png?1727325849"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-10); checked against the school website",
+    "last_checked": "2026-12-11",
+    "created_at": "2026-12-11T21:06:52.785758+00:00",
+    "updated_at": "2026-12-11T21:06:52.785758+00:00"
   },
   {
     "id": "islamic-school-of-miami",
@@ -52,50 +712,90 @@
     "grades": "K–8 (with 9–12 Learning Center)",
     "tuition_range": "~$7,925/yr",
     "description": "Small K–8 Islamic school in The Hammocks area with a separate 9–12 Learning Center featuring a low 8:1 student-to-teacher ratio.",
-    "photo_url": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=70",
-    "verified": true
+    "photo_url": "https://www.myisom.org/uploads/8/0/9/7/80976506/7351802_orig.jpg",
+    "photos": [
+      {
+        "alt": "Exterior of the Islamic School of Miami building",
+        "url": "https://www.myisom.org/uploads/8/0/9/7/80976506/7351802_orig.jpg"
+      }
+    ],
+    "verified": true,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-11-30T18:08:10.786746+00:00"
   },
   {
-    "id": "my-academy",
-    "name": "MY Academy",
-    "city": "Jacksonville",
-    "state": "FL",
-    "address": "5940 Beach Blvd Ste A, Jacksonville, FL 32207",
-    "phone": "(904) 980-8337",
-    "website": "https://myacademyjax.com",
-    "grades": "VPK–12",
-    "tuition_range": null,
-    "description": "Small private Muslim school on Beach Blvd serving ~165 students from VPK through grade 12 with a low 7:1 student-to-teacher ratio.",
-    "photo_url": "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=70",
-    "verified": true
+    "id": "islamic-school-of-staten-island",
+    "name": "Islamic School of Staten Island",
+    "city": "Staten Island",
+    "state": "NY",
+    "address": "365 Veterans Rd W, Staten Island, NY 10309",
+    "phone": "(929) 335-3296",
+    "website": "https://www.icsischool.org/",
+    "grades": "PreK–8",
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8), Hifz Program, Arabic Language, Islamic Studies, After-school, Summer Program",
+    "description": "The first and only Classical Full-Time Islamic School in New York. Founded with the vision of preparing students for a life built on a strong foundation of academic excellence, personal character, and faith-based values.",
+    "photo_url": "https://static.wixstatic.com/media/ddf038_09db4468015b43fcbe1039d69bac6538~mv2.png",
+    "photos": [
+      {
+        "alt": "Islamic School of Staten Island logo",
+        "url": "https://static.wixstatic.com/media/ddf038_09db4468015b43fcbe1039d69bac6538~mv2.png"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-11); checked against the school website",
+    "last_checked": "2026-12-11",
+    "created_at": "2026-12-11T21:06:52.785758+00:00",
+    "updated_at": "2026-12-11T21:06:52.785758+00:00"
   },
   {
-    "id": "american-youth-academy",
-    "name": "American Youth Academy",
-    "city": "Tampa",
-    "state": "FL",
-    "address": "5905 E 130th Ave, Tampa, FL 33617",
-    "phone": "(813) 987-9282",
-    "website": "https://ayatampa.org",
+    "id": "legacy-learning-center-indianapolis",
+    "name": "Legacy Learning Center",
+    "city": "Indianapolis",
+    "state": "IN",
+    "address": "75 N Belleview Pl, Indianapolis, IN 46222",
+    "phone": "(317) 423-2866",
+    "website": "https://legacylearningcenter.org",
     "grades": "PreK–12",
-    "tuition_range": "From $10,500/yr",
-    "description": "The only IB World School among Florida's Islamic schools, offering the IB Diploma Programme to grades 11–12 with accreditation by FCIS and SACS-CASI.",
-    "photo_url": null,
-    "verified": true
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8), High School (9–12), Hifz Program, Arabic Language, Islamic Studies, After-school, Summer Program",
+    "description": "Legacy Learning Center is a state-accredited nonpublic Islamic school in Indianapolis serving elementary, middle and high school students, now in its 14th year. Every student studies Arabic and Qur'an daily, with tajweed and hifz. High schoolers can earn Indiana University dual credit, take AP courses, and follow a biopharmaceutical pathway with Ivy Tech and Eli Lilly. Small classes, all-Muslim faculty and weekly Jumu'ah at school.",
+    "photo_url": "https://legacylearningcenter.org/wp-content/uploads/2025/01/cropped-og-logo-color-fixed.png",
+    "photos": [
+      {
+        "alt": "Legacy Learning Center logo",
+        "url": "https://legacylearningcenter.org/wp-content/uploads/2025/01/cropped-og-logo-color-fixed.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-16); address from submission and school site",
+    "last_checked": "2026-12-19",
+    "created_at": "2026-12-19T00:08:47.328764+00:00",
+    "updated_at": "2026-12-23T16:43:11.161709+00:00"
   },
   {
-    "id": "bayaan-academy",
-    "name": "Bayaan Academy",
-    "city": "Thonotosassa",
-    "state": "FL",
-    "address": null,
-    "phone": null,
-    "website": "https://bayaanacademy.org",
-    "grades": "K–11",
-    "tuition_range": "$12,700–$14,700/yr",
-    "description": "Islamic magnet school north of Tampa with special emphasis on Quran tajweed, memorization, and Arabic. Serves ~200 students K–11.",
-    "photo_url": null,
-    "verified": false
+    "id": "mohammed-schools-of-atlanta",
+    "name": "Mohammed Schools of Atlanta",
+    "city": "Atlanta",
+    "state": "GA",
+    "address": "735 Fayetteville Rd SE, Atlanta, GA 30316",
+    "phone": "(404) 378-4219",
+    "website": "https://www.mohammedschools.org/",
+    "grades": "PreK–12",
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8), High School (9–12), Arabic Language, Islamic Studies, After-school",
+    "description": "The Mohammed Schools of Atlanta, originally known as the University of Islam, was established in Atlanta in 1965. Under the leadership of the newly-appointed imam and school director, Muhammad University was closed in 1977 for financial reasons. It reopened in January 1980 with a new focus, a new foundation, a new team of educators, and a new name. The school was renamed Clara Mohammed School in honor of Imam W.D. Mohammed's mother, Sister Clara Mohammed, who was a catalyst for establishing Islamic schools across the United States. In 1987, the Muslim community of the Atlanta Masjid decided to add a grade each year to expand to a high school, elevating the revitalized Clara Mohammed School to the next level.\nA year later, the high school, with fewer than 20 students, was named in honor of Imam W.D. Mohammed. The first high school graduation under the new leadership was in 1992, with eight pioneering graduates who embraced the theme \"First and Simply the Best.\" Each year, the school graduates highly motivated and determined learners eager to continue their education and leave their mark on the world.\nFamilies choose Mohammed Schools of Atlanta (MSOA) because we are a close-knit community school. At MSOA, students build meaningful relationships with each other and their teachers. Our parents are encouraged and expected to be actively involved throughout the school year. We come together in a safe, supportive environment to create a family of Caliphs (vicegerents, caretakers, and protectors).\nWe strive to partner with families to cultivate transformative leaders who are successful in this life and the next. We provide a holistic education rooted in Islamic principles, fostering excellence and beauty. Our commitment to rigorous academics and spiritual development equips our scholars to embrace their purpose, achieve their potential, and serve Allah and humanity.",
+    "photo_url": "https://images.squarespace-cdn.com/content/v1/60f5461ee1b28f3a7da6c2a9/d873147d-3144-4fb7-b1bb-085fe712392e/WEBSITE-LEGACY-LOGO-01.png?format=1500w",
+    "photos": [
+      {
+        "alt": "Mohammed Schools of Atlanta logo",
+        "url": "https://images.squarespace-cdn.com/content/v1/60f5461ee1b28f3a7da6c2a9/d873147d-3144-4fb7-b1bb-085fe712392e/WEBSITE-LEGACY-LOGO-01.png?format=1500w",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-07)",
+    "last_checked": "2026-12-08",
+    "created_at": "2026-12-08T01:46:52.1169+00:00",
+    "updated_at": "2026-12-10T01:08:34.430618+00:00"
   },
   {
     "id": "muslim-academy-of-greater-orlando",
@@ -108,8 +808,175 @@
     "grades": "PreK–8",
     "tuition_range": "~$6,500/yr",
     "description": "Full-time PreK through 8th-grade Islamic school in Orlando with 322 students and a 7.6:1 student-to-teacher ratio.",
-    "photo_url": null,
-    "verified": false
+    "photo_url": "https://img1.wsimg.com/isteam/ip/ab609dd2-fa34-4b72-8ece-f78dd8fbd50f/2967c55a-e3e1-4b49-99ff-2576ec51c72e.JPG",
+    "photos": [
+      {
+        "alt": "Exterior of the Muslim Academy of Greater Orlando building",
+        "url": "https://img1.wsimg.com/isteam/ip/ab609dd2-fa34-4b72-8ece-f78dd8fbd50f/2967c55a-e3e1-4b49-99ff-2576ec51c72e.JPG"
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-11-30T18:31:38.687286+00:00"
+  },
+  {
+    "id": "muslim-center-school",
+    "name": "Muslim Center School",
+    "city": "Queens",
+    "state": "NY",
+    "address": "137-58 Geranium Ave, Flushing, NY 11355",
+    "phone": "(718) 460-2127",
+    "website": "https://www.muslimcenterschool.org",
+    "grades": "PreK–12",
+    "tuition_range": "$9,100/yr",
+    "description": "Community Islamic school serving Queens families.",
+    "photo_url": "https://www.muslimcenterschool.org/images/logo.jpg",
+    "photos": [
+      {
+        "alt": "Muslim Center Junior High School logo",
+        "url": "https://www.muslimcenterschool.org/images/logo.jpg",
+        "logo": true
+      }
+    ],
+    "verified": true,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T03:05:29.149379+00:00"
+  },
+  {
+    "id": "my-academy",
+    "name": "MY Academy",
+    "city": "Jacksonville",
+    "state": "FL",
+    "address": "5940 Beach Blvd Ste A, Jacksonville, FL 32207",
+    "phone": "(904) 980-8337",
+    "website": "https://myacademyjax.com",
+    "grades": "VPK–12",
+    "description": "Small private Muslim school on Beach Blvd serving ~165 students from VPK through grade 12 with a low 7:1 student-to-teacher ratio.",
+    "photo_url": "https://images.squarespace-cdn.com/content/v1/6917d7f15b14cc5f512712cc/4432bea4-c3e6-431c-8368-f275ab9854bd/Copy+of+My+Academy+logo.png?format=750w",
+    "photos": [
+      {
+        "alt": "MY Academy logo",
+        "url": "https://images.squarespace-cdn.com/content/v1/6917d7f15b14cc5f512712cc/4432bea4-c3e6-431c-8368-f275ab9854bd/Copy+of+My+Academy+logo.png?format=750w",
+        "logo": true
+      }
+    ],
+    "verified": true,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-08T18:41:33.982062+00:00"
+  },
+  {
+    "id": "naml-academy",
+    "name": "NAML Academy",
+    "city": "Lewisville",
+    "state": "TX",
+    "address": "2160 Edmonds Ln, Lewisville, TX 75067",
+    "phone": "(469) 880-0662",
+    "website": "https://namlacademy.com/",
+    "grades": "PreK–10",
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8), High School (9–12), Hifz Program, Arabic Language, Islamic Studies, After-school, Summer Program",
+    "description": "At NAML Academy, we want every child to feel known, supported, and connected to their teachers. From early childhood through first grade, our Montessori approach gives children time to explore, work with real materials, and build independence. Small student-to-teacher ratios allow our teachers to form meaningful relationships with their students and provide one-on-one attention. We keep classrooms screen-free during these foundational years so children have more time to create, collaborate, and learn through direct experience.\n\nHands-on activities and project-based learning continue across all subjects as students grow. Beginning in second grade, students engage in novel studies as part of our award-winning English Language Arts curriculum.\n\nAs an Islamic school, we place adab and akhlaq, or good manners and character, at the heart of school life. We want our students to grow into curious, confident learners who live their faith through kindness, respect, and responsibility.",
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/naml-academy-logo.png",
+    "photos": [
+      {
+        "alt": "NAML Academy logo",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/naml-academy-logo.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-14); checked against the school website",
+    "last_checked": "2026-12-14",
+    "created_at": "2026-12-14T22:42:07.971141+00:00",
+    "updated_at": "2026-12-23T16:34:57.044418+00:00"
+  },
+  {
+    "id": "new-horizon-school-pasadena",
+    "name": "New Horizon School - Pasadena",
+    "city": "Pasadena",
+    "state": "CA",
+    "website": "https://newhorizonschool.org",
+    "grades": "K–8",
+    "description": "Long-running K–8 Islamic school in the Pasadena area combining a full academic program with Quran, Arabic, and Islamic studies.",
+    "photo_url": "https://newhorizonschool.org/wp-content/themes/new-horizon-school/images/logo.jpg",
+    "photos": [
+      {
+        "alt": "New Horizon School - Pasadena logo",
+        "url": "https://newhorizonschool.org/wp-content/themes/new-horizon-school/images/logo.jpg",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-08T18:41:33.982062+00:00"
+  },
+  {
+    "id": "noor-ul-iman-school",
+    "name": "Noor-Ul-Iman School",
+    "city": "Monmouth Junction",
+    "state": "NJ",
+    "website": "https://www.nuischool.org",
+    "grades": "PreK–12",
+    "description": "PreK–12 Islamic school in central New Jersey with a comprehensive academic curriculum and an integrated Islamic studies program.",
+    "photo_url": "https://www.nuischool.org/custom/images/logo.png",
+    "photos": [
+      {
+        "alt": "Noor-Ul-Iman School logo",
+        "url": "https://www.nuischool.org/custom/images/logo.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T02:03:34.77841+00:00"
+  },
+  {
+    "id": "noorwood-academy",
+    "name": "Noorwood Academy",
+    "city": "Irving",
+    "state": "TX",
+    "address": "504 Ranch Trail, Irving, TX 75063",
+    "phone": "(214) 730-0052",
+    "website": "https://www.noorwood.net",
+    "grades": "PreK–7",
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8), Hifz Program, Arabic Language, Islamic Studies, After-school, Summer Program",
+    "description": "NoorWood Academy is a private, independent Islamic school located in Irving, Texas, serving students from Pre-K through 7th grade. We are dedicated to providing a well-rounded education that combines strong academic standards with Islamic values and character development.\n\nOur Monday–Thursday academic program integrates core subjects with Quran, Arabic, and Islamic Studies. We believe every student learns differently, so we focus on meeting individual learning needs through thoughtful instruction and carefully selected educational resources.\n\nOne of our unique features is our customized Arabic curriculum. We collaborate with authors to develop and adapt Arabic learning books based on our students' ages, abilities, and educational needs, making Arabic instruction more meaningful and engaging.\n\nOn Fridays, students participate in our enrichment program, which offers a variety of engaging, skill-building classes, including robotics, STEM, art, self-defense, creative writing, cooking, calligraphy, and Arabic calligraphy. Each enrichment class follows its own curriculum, providing students with structured learning experiences that encourage creativity, problem-solving, practical skills, and personal growth.\n\nAt NoorWood Academy, we strive to create a safe, welcoming, and supportive environment where students develop academically, spiritually, socially, and creatively. Our goal is to nurture confident, knowledgeable, and compassionate students who are prepared to succeed while remaining connected to their faith and values.\nKnowledge is Light – العلم نور",
+    "photo_url": "https://www.noorwood.net/images/logo.jpeg",
+    "photos": [
+      {
+        "alt": "Noorwood Academy logo",
+        "url": "https://www.noorwood.net/images/logo.jpeg",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-07); sent from a non-school email address",
+    "last_checked": "2026-12-08",
+    "created_at": "2026-12-08T01:46:52.1169+00:00",
+    "updated_at": "2026-12-10T01:08:34.430618+00:00"
+  },
+  {
+    "id": "nur-academy-sarasota",
+    "name": "Nur Academy",
+    "city": "Sarasota",
+    "state": "FL",
+    "address": "4350 N Lockwood Ridge Rd, Sarasota, FL 34234",
+    "phone": "(941) 343-3038",
+    "website": "https://nur-academy.org",
+    "grades": "PreK–8",
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8), Arabic Language, Islamic Studies",
+    "description": "Nur Academy was founded in 2016 and is located in the Islamic Society of Sarasota and Bradenton. We treat each child as an individual and foster their growth so they can become our future leaders and work towards goodness in this life and in the hereafter.",
+    "photo_url": "https://nur-academy.org/wp-content/uploads/2025/01/header-logo-1.png",
+    "photos": [
+      {
+        "alt": "Nur Academy logo",
+        "url": "https://nur-academy.org/wp-content/uploads/2025/01/header-logo-1.png"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-09); checked against the school website",
+    "last_checked": "2026-12-11",
+    "created_at": "2026-12-11T21:06:52.785758+00:00",
+    "updated_at": "2026-12-11T21:06:52.785758+00:00"
   },
   {
     "id": "nur-ul-islam-academy",
@@ -122,36 +989,252 @@
     "grades": "PreK–12",
     "tuition_range": "~$25,000/yr",
     "description": "Broward County's largest Islamic school, serving 405 students PreK–12. Fully accredited by SACS and FCIS with reported 100% 4-year college attendance.",
-    "photo_url": "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=70",
-    "verified": true
+    "photo_url": "https://nuiacademy.org/wp-content/uploads/2025/08/nuiacademy-logo.png",
+    "photos": [
+      {
+        "alt": "Nur Ul-Islam Academy logo",
+        "url": "https://nuiacademy.org/wp-content/uploads/2025/08/nuiacademy-logo.png",
+        "logo": true
+      }
+    ],
+    "verified": true,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-11-30T18:10:07.169293+00:00"
   },
   {
-    "id": "alazhar-school",
-    "name": "Alazhar School",
-    "city": "Tamarac",
-    "state": "FL",
-    "address": "7201 W McNab Rd, Tamarac, FL 33321",
-    "phone": "(954) 722-1555",
-    "website": null,
+    "id": "omar-haikal-islamic-academy",
+    "name": "Omar Haikal Islamic Academy",
+    "city": "Las Vegas",
+    "state": "NV",
+    "address": "485 E Eldorado Ln, Las Vegas, NV 89123",
+    "phone": "(702) 614-9002",
+    "website": "https://lvislamicacademy.org/",
     "grades": "PreK–8",
-    "tuition_range": null,
-    "description": "Broward-area PreK–8 Islamic school serving 223 students with integrated Quran and Arabic programs.",
-    "photo_url": null,
-    "verified": false
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8), Islamic Studies",
+    "description": "Founded in 2001 by Dr. Osama Haikal, Omar Haikal Islamic Academy (OHIA) proudly holds the distinction of being the first Islamic school in the Las Vegas Valley. For over 25 years, we have been dedicated to academic excellence, Islamic values, and the holistic development of every child.\nServing students from Developmental Kindergarten through eighth grade, our curriculum integrates strong academic foundations with Islamic education, Arabic, character development, and hands-on learning. We encourage critical thinking, creativity, leadership, and a lifelong love of learning while nurturing a strong Islamic identity.\nAs a Cognia-accredited school, we take pride in our commitment to educational excellence and continuous improvement. Our faith-based learning environment, dedicated educators, and emphasis on both academic and spiritual growth make OHIA a special place to learn.\nAt Omar Haikal Islamic Academy, we are more than a school—we are a family committed to empowering the next generation of confident, knowledgeable, compassionate, and morally grounded leaders.\n",
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1796695244831_ohia-logo.jpg",
+    "photos": [
+      {
+        "alt": "Omar Haikal Islamic Academy logo",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1796695244831_ohia-logo.jpg",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-07)",
+    "last_checked": "2026-12-07",
+    "created_at": "2026-12-07T16:43:39.282528+00:00",
+    "updated_at": "2026-12-10T01:08:34.430618+00:00"
+  },
+  {
+    "id": "rahiq-academy",
+    "name": "Rahiq Academy",
+    "city": "Sheridan",
+    "state": "WY",
+    "address": "30 N Gould St Ste R, Sheridan, WY 82801",
+    "phone": "+1 267 805 9170",
+    "website": "https://rahiqacademy.com",
+    "programs": "Hifz Program, Arabic Language, Islamic Studies",
+    "description": "Rahiq Academy is an online academy offering one-to-one Quran, Tajweed, Hifz and Arabic classes for children and adults. Students learn with qualified tutors through personalized learning plans, flexible scheduling and structured progress tracking.",
+    "photo_url": "https://rahiqacademy.com/wp-content/uploads/2023/08/logo-1.jpg",
+    "photos": [
+      {
+        "alt": "Rahiq Academy logo",
+        "url": "https://rahiqacademy.com/wp-content/uploads/2023/08/logo-1.jpg",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-11-25)",
+    "last_checked": "2026-12-04",
+    "created_at": "2026-12-04T00:18:51.291597+00:00",
+    "updated_at": "2026-12-10T01:08:34.430618+00:00"
+  },
+  {
+    "id": "rappahannock-islamic-school-of-excellence",
+    "name": "The Rappahannock Islamic School of Excellence (RISE)",
+    "city": "Fredericksburg",
+    "state": "VA",
+    "address": "7100 Harrison Rd, Fredericksburg, VA 22407",
+    "website": "https://www.rise-va.org",
+    "grades": "PreK–2",
+    "programs": "PreK / VPK, Elementary (K–5), Arabic Language, Islamic Studies",
+    "description": "Open since August 2026 for Pre-K through 2nd grade, the Rappahannock Islamic School of Excellence (RISE) is the only full-time Islamic school serving families across Fredericksburg, Spotsylvania, Stafford, and Caroline counties in Virginia. What makes a school year at RISE special is how daily Islamic values, character, and manners blend seamlessly with a hands-on, STEM-driven, project-based curriculum—alongside literacy, science, humanities, mixed-media art, and extracurriculars—within small, inclusive classes that connect learning to real community needs. \n\nRooted in strong local ties through the Islamic Community of Fredericksburg (ICF), RISE has already earned major milestones as an Islamic Schools League of America (ISLA) member and, as of November 2026, an official Middle States Association (MSA) Candidate School through the Virginia Council for Private Education (VCPE). RISE continues to serve and is committed to growing the learners, thinkers and leaders of tomorrow through excellence in deen and dunya.",
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1796059831606_1.jpg",
+    "photos": [
+      {
+        "alt": "Front porch of RISE with a welcome chalkboard sign",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1796059831606_1.jpg"
+      },
+      {
+        "alt": "Outdoor playground with green slides on the RISE campus",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1796059831618_2.jpg"
+      },
+      {
+        "alt": "Students raising their hands during a lesson in a RISE classroom",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1796059831623_3.jpg"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-11-30)",
+    "last_checked": "2026-11-30",
+    "created_at": "2026-11-30T17:38:16.686369+00:00",
+    "updated_at": "2026-12-10T01:08:34.430618+00:00"
+  },
+  {
+    "id": "razi-school",
+    "name": "Razi School",
+    "city": "Woodside",
+    "state": "NY",
+    "website": "https://razischool.org",
+    "grades": "PreK–8",
+    "description": "PreK–8 Islamic school in Queens, NY combining core academics with Quran, Arabic, and Islamic studies.",
+    "photo_url": "https://static.wixstatic.com/media/aec6a1_b4c90244968e475e985364a1fb63605e~mv2.png",
+    "photos": [
+      {
+        "alt": "Razi School logo",
+        "url": "https://static.wixstatic.com/media/aec6a1_b4c90244968e475e985364a1fb63605e~mv2.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-11-30T18:31:53.857897+00:00"
+  },
+  {
+    "id": "rising-star-academy",
+    "name": "Rising Star Academy",
+    "city": "Union City",
+    "state": "NJ",
+    "phone": "201-758-5590",
+    "website": "https://rsanj.org/",
+    "grades": "PreK–12",
+    "programs": "Arabic Language, Islamic Studies",
+    "description": "Rising Star Academy empowers students to dream bigger, learn smarter and lead with purpose through outstanding academics, Islamic values, caring teachers and nurturing Pre-K to Grade 12 learning.",
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/1794994080284_1.png",
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-11-24T23:11:49.594061+00:00"
+  },
+  {
+    "id": "riwaq-al-ilm",
+    "name": "Riwaq al ilm",
+    "city": "Atlanta",
+    "state": "GA",
+    "phone": "(470) 589-0663",
+    "website": "https://riwaqalilm.com",
+    "description": "Riwaq Al Ilm is an online Islamic education academy dedicated to helping children and adults learn Arabic, read the Holy Quran, and deepen their understanding of Islamic knowledge. We offer personalized one-to-one online classes led by qualified teachers, including Al-Azhar-qualified instructors. Our programs are designed for learners of different ages and skill levels, providing supportive instruction, flexible scheduling, and a structured learning experience. Whether students are beginning their Arabic journey, developing Quran reading skills, or improving their existing knowledge, Riwaq Al Ilm strives to make quality Islamic education accessible to families worldwide. We welcome both children and adults and offer a free introductory class to help new students get started. Learn more at https://riwaqalilm.com/free-introductory-class",
+    "photo_url": "https://riwaqalilm.com/og-default.png",
+    "photos": [
+      {
+        "alt": "Riwaq al ilm logo",
+        "url": "https://riwaqalilm.com/og-default.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-10-25)",
+    "last_checked": "2026-11-24",
+    "created_at": "2026-11-24T22:14:08.772303+00:00",
+    "updated_at": "2026-12-10T01:08:34.430618+00:00"
+  },
+  {
+    "id": "sahlah-academy-online",
+    "name": "Sahlah Academy (Online)",
+    "city": "Sugar Land",
+    "state": "TX",
+    "address": "16107 Kensington Dr, Suite 514, Sugar Land, TX 77479",
+    "phone": "+1 (432) 204-2022",
+    "website": "https://sahlah.net",
+    "grades": "K–12 (online)",
+    "programs": "Elementary (K–5), Middle School (6–8), High School (9–12), Arabic Language, Islamic Studies, Online",
+    "description": "Sahlah Academy is an online Islamic school for grades K–12, with live lessons in math, science, social studies, English, Arabic, Qur'an and Islamic studies, following American curriculum standards. It lists COGNIA and OTHM accreditation and also offers a homeschooling option.",
+    "photo_url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/sahlah-academy-logo.png",
+    "photos": [
+      {
+        "alt": "Sahlah Academy logo",
+        "url": "https://vprltwjduekabkizlbkv.supabase.co/storage/v1/object/public/school-photos/submissions/sahlah-academy-logo.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "source": "Accepted invitation by email (2026-12-18); details from sahlah.net about page; online school, free listing until Feb 1, 2027",
+    "last_checked": "2026-12-19",
+    "created_at": "2026-12-19T00:08:47.328764+00:00",
+    "updated_at": "2026-12-23T16:44:24.980219+00:00"
   },
   {
     "id": "salah-tawfik-elementary-and-middle-school",
     "name": "Salah Tawfik Elementary and Middle School",
     "city": "Sunrise",
     "state": "FL",
-    "address": "5457 NW 108th Ave, Sunrise, FL 33351",
+    "address": "5455 NW 108th Ave, Sunrise, FL 33351",
     "phone": "(954) 741-8130",
-    "website": null,
+    "website": "https://stemschool.net",
     "grades": "PreK–8",
-    "tuition_range": null,
     "description": "Community-run Islamic elementary and middle school in Sunrise, FL serving 179 students across PreK–8.",
-    "photo_url": null,
-    "verified": false
+    "photo_url": "https://stemschool.net/wp-content/uploads/2024/12/anderson-university-seal-1.png.png",
+    "photos": [
+      {
+        "alt": "Salah Tawfik Elementary and Middle School logo",
+        "url": "https://stemschool.net/wp-content/uploads/2024/12/anderson-university-seal-1.png.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T03:10:09.279386+00:00"
+  },
+  {
+    "id": "the-iman-academy",
+    "name": "The Iman Academy",
+    "city": "Houston",
+    "state": "TX",
+    "address": "6240 Highway 6 South, Houston, TX 77083",
+    "phone": "(281) 498-1345",
+    "website": "https://www.imanacademy.org",
+    "grades": "PreK–12",
+    "description": "Full-time Islamic school in Greater Houston serving PreK through 12th grade.",
+    "photo_url": "https://imanacademy.org/wp-content/uploads/2018/08/Logo-Name.png",
+    "photos": [
+      {
+        "alt": "Iman Academy logo",
+        "url": "https://imanacademy.org/wp-content/uploads/2018/08/Logo-Name.png",
+        "logo": true
+      }
+    ],
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T03:10:09.279386+00:00"
+  },
+  {
+    "id": "the-lighthouse-schools",
+    "name": "The Lighthouse Schools",
+    "city": "Clinton",
+    "state": "IA",
+    "address": "400 N Bluff Blvd, Clinton, IA 52732",
+    "phone": "(563) 249-4566",
+    "website": "https://tlhschools.org",
+    "grades": "Grades 6-12",
+    "description": "An innovative Islamic boarding school in Clinton, Iowa that merges rigorous academics with strong Islamic values and character development. Brotherhood. Discipline. Purpose. ESA Tuition Assistance available.",
+    "photo_url": "https://tlhschools.org/wp-content/uploads/2023/04/campus-thelighthouse-schools-3-700x450.jpg",
+    "verified": false,
+    "created_at": "2026-05-11T15:24:02.114663+00:00",
+    "updated_at": "2026-05-11T15:24:02.114663+00:00"
+  },
+  {
+    "id": "the-qalam-collegiate-academy",
+    "name": "The Qalam Collegiate Academy",
+    "city": "Garland",
+    "state": "TX",
+    "address": "1625 Ferris Rd, Garland, TX 75044",
+    "phone": "(972) 437-2526",
+    "website": "https://myqca.org",
+    "grades": "5–12",
+    "description": "All-girls Islamic middle and high school in Richardson, TX (Dallas area), founded in 2013, combining college-preparatory academics with Islamic studies.",
+    "verified": false,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-12-25T03:10:35.788434+00:00"
   },
   {
     "id": "ties-the-islamic-education-school",
@@ -160,249 +1243,58 @@
     "state": "FL",
     "address": "6045 Orange Dr, Davie, FL 33314",
     "phone": "(954) 792-8009",
-    "website": null,
+    "website": "http://aicp.org/index.php/weekday-full-time-schools/33-usa-davie-fl",
     "grades": "K–9",
-    "tuition_range": null,
     "description": "Intimate Broward-area Islamic school with just 56 students, allowing highly personalized instruction from K through 9.",
-    "photo_url": null,
-    "verified": false
+    "verified": false,
+    "created_at": "2026-06-21T20:25:25.556204+00:00",
+    "updated_at": "2026-12-25T03:14:59.651106+00:00"
   },
   {
-    "id": "clara-mohammed-school-of-miami",
-    "name": "Clara Mohammed School of Miami",
-    "city": "Miami",
+    "id": "universal-academy-of-florida",
+    "name": "Universal Academy of Florida",
+    "city": "Tampa",
     "state": "FL",
-    "address": "5245 NW 7th Ave, Miami, FL 33127",
-    "phone": "(305) 757-8741",
-    "website": null,
-    "grades": "K–8",
-    "tuition_range": null,
-    "description": "One of the oldest private schools in Florida, founded in 1930. Intimate K–8 Islamic school aligned with Miami-Dade district standards serving ~40 students at Masjid Al-Ansar.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "brighter-horizons-academy",
-    "name": "Brighter Horizons Academy",
-    "city": "Garland",
-    "state": "TX",
-    "address": null,
-    "phone": null,
-    "website": null,
+    "address": "6801 Orient Rd, Tampa, FL 33610",
+    "phone": "(813) 664-0695",
+    "website": "https://uaftampa.org",
     "grades": "PreK–12",
-    "tuition_range": null,
-    "description": "One of the largest Islamic schools in Texas, serving PreK–12 in the Dallas/Garland area with a strong academic reputation.",
-    "photo_url": null,
-    "verified": false
+    "tuition_range": "Up to $13,820/yr",
+    "description": "One of the largest Islamic schools in Florida, serving Daycare through grade 12. Accredited by Cognia (including Cognia STEM), FCIS, CISNA, and FKC with 830+ students.",
+    "photo_url": "https://bbk12e1-cdn.myschoolcdn.com/ftpimages/2113/logo/Universal%20Academy%20of%20Florida%20-%20for%20web-01-01%20(1).jpg",
+    "photos": [
+      {
+        "alt": "Universal Academy of Florida logo",
+        "url": "https://bbk12e1-cdn.myschoolcdn.com/ftpimages/2113/logo/Universal%20Academy%20of%20Florida%20-%20for%20web-01-01%20(1).jpg",
+        "logo": true
+      }
+    ],
+    "verified": true,
+    "created_at": "2026-05-01T17:23:08.987056+00:00",
+    "updated_at": "2026-11-30T18:10:07.169293+00:00"
   },
   {
-    "id": "good-tree-academy",
-    "name": "Good Tree Academy",
-    "city": "Plano",
-    "state": "TX",
-    "address": null,
-    "phone": null,
-    "website": null,
-    "grades": "PreK–8",
-    "tuition_range": null,
-    "description": "PreK–8 Islamic school in Plano, TX combining academic rigor with Islamic studies, Quran, and Arabic.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "ilm-academy",
-    "name": "ILM Academy",
-    "city": "Houston",
-    "state": "TX",
-    "address": null,
-    "phone": null,
-    "website": null,
-    "grades": "PreK–12",
-    "tuition_range": null,
-    "description": "Full-time Islamic school in Houston serving PreK–12 with integrated Islamic studies alongside state-aligned academics.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "darul-arqam-school",
-    "name": "Darul Arqam School",
-    "city": "Houston",
-    "state": "TX",
-    "address": null,
-    "phone": null,
-    "website": null,
-    "grades": "PreK–12",
-    "tuition_range": null,
-    "description": "One of Houston's largest Islamic school networks, operating multiple campuses across Greater Houston and serving PreK–12.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "the-iman-academy",
-    "name": "The Iman Academy",
-    "city": "Houston",
-    "state": "TX",
-    "address": null,
-    "phone": null,
-    "website": null,
-    "grades": "PreK–12",
-    "tuition_range": null,
-    "description": "Full-time Islamic school in Greater Houston serving PreK through 12th grade.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "the-qalam-collegiate-academy",
-    "name": "The Qalam Collegiate Academy",
-    "city": "Houston",
-    "state": "TX",
-    "address": null,
-    "phone": null,
-    "website": null,
-    "grades": "Secondary",
-    "tuition_range": null,
-    "description": "Houston Islamic secondary school emphasizing college preparation alongside traditional Islamic studies.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "austin-peace-academy",
-    "name": "Austin Peace Academy",
-    "city": "Austin",
-    "state": "TX",
-    "address": null,
-    "phone": null,
-    "website": null,
-    "grades": "PreK–12",
-    "tuition_range": null,
-    "description": "Austin's full-time Islamic school serving PreK through 12th grade with integrated Quran, Arabic, and Islamic studies.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "new-horizon-school-pasadena",
-    "name": "New Horizon School - Pasadena",
-    "city": "Pasadena",
-    "state": "CA",
-    "address": null,
-    "phone": null,
-    "website": "https://newhorizonschool.org",
-    "grades": "K–8",
-    "tuition_range": null,
-    "description": "Long-running K–8 Islamic school in the Pasadena area combining a full academic program with Quran, Arabic, and Islamic studies.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "granada-islamic-school",
-    "name": "Granada Islamic School",
-    "city": "Santa Clara",
-    "state": "CA",
-    "address": null,
-    "phone": null,
-    "website": "https://granadaschool.org",
-    "grades": "K–8",
-    "tuition_range": null,
-    "description": "K–8 Islamic school in California's South Bay, serving the Bay Area Muslim community with an integrated academic and Islamic curriculum.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "al-arqam-islamic-school",
-    "name": "Al-Arqam Islamic School",
-    "city": "Sacramento",
-    "state": "CA",
-    "address": null,
-    "phone": null,
-    "website": "https://alarqam.com",
-    "grades": "PreK–12",
-    "tuition_range": null,
-    "description": "PreK–12 Islamic school in Sacramento offering academics alongside Quran, Arabic, and Islamic studies.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "al-noor-school",
-    "name": "Al-Noor School",
-    "city": "Brooklyn",
+    "id": "universal-school-buffalo",
+    "name": "Universal School",
+    "city": "Buffalo",
     "state": "NY",
-    "address": null,
-    "phone": null,
-    "website": "https://alnoorschool.org",
+    "address": "1957 Genesee St, Buffalo, NY 14211",
+    "phone": "(716) 597-0102",
+    "website": "https://www.myuniversalschool.org/",
     "grades": "PreK–12",
-    "tuition_range": null,
-    "description": "Established PreK–12 Islamic school in Brooklyn, New York providing a full academic program with Quran and Islamic studies.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "razi-school",
-    "name": "Razi School",
-    "city": "Woodside",
-    "state": "NY",
-    "address": null,
-    "phone": null,
-    "website": "https://razischool.org",
-    "grades": "PreK–8",
-    "tuition_range": null,
-    "description": "PreK–8 Islamic school in Queens, NY combining core academics with Quran, Arabic, and Islamic studies.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "al-iman-school",
-    "name": "Al-Iman School",
-    "city": "Queens",
-    "state": "NY",
-    "address": null,
-    "phone": null,
-    "website": null,
-    "grades": "PreK–12",
-    "tuition_range": null,
-    "description": "Islamic school serving the Queens community with a PreK–12 program in academics, Quran, Arabic, and Islamic studies.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "al-ghazaly-school",
-    "name": "Al-Ghazaly School",
-    "city": "Teaneck",
-    "state": "NJ",
-    "address": null,
-    "phone": null,
-    "website": "https://alghazaly.org",
-    "grades": "PreK–12",
-    "tuition_range": null,
-    "description": "Long-established PreK–12 Islamic school in northern New Jersey offering a full academic program alongside Quran and Islamic studies.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "noor-ul-iman-school",
-    "name": "Noor-Ul-Iman School",
-    "city": "Monmouth Junction",
-    "state": "NJ",
-    "address": null,
-    "phone": null,
-    "website": "https://niischool.org",
-    "grades": "PreK–12",
-    "tuition_range": null,
-    "description": "PreK–12 Islamic school in central New Jersey with a comprehensive academic curriculum and an integrated Islamic studies program.",
-    "photo_url": null,
-    "verified": false
-  },
-  {
-    "id": "rising-star-academy",
-    "name": "Rising Star Academy",
-    "city": "Union City",
-    "state": "NJ",
-    "address": null,
-    "phone": null,
-    "website": "https://risingstaracademy.org",
-    "grades": "PreK–12",
-    "tuition_range": null,
-    "description": "PreK–12 Islamic school in Union City, NJ serving the Hudson County Muslim community with academics, Quran, and Islamic studies.",
-    "photo_url": null,
-    "verified": false
+    "programs": "PreK / VPK, Elementary (K–5), Middle School (6–8), High School (9–12)",
+    "description": "The Universal School espouses the ideal of academic and spiritual excellence. Our curriculum is designed to educate the whole student by addressing development of the moral, physical, spiritual and social qualities of each student. The school strives to instill in our students the commitment to their being lifelong learners who learn, love and live their spiritual and academic experience in every aspect of their lives as community leaders, collaborators, educators, and ambassadors of knowledge. Our students are being prepared to be able to share and model values of the Prophetic vision as a way to become visionaries themselves.",
+    "photo_url": "https://static.wixstatic.com/media/f4737c_26f8d9ece5d6467896b6d50992cf414d~mv2.png/v1/crop/x_0,y_0,w_9708,h_3770/fill/w_455,h_179,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo.png",
+    "photos": [
+      {
+        "alt": "Universal School logo",
+        "url": "https://static.wixstatic.com/media/f4737c_26f8d9ece5d6467896b6d50992cf414d~mv2.png/v1/crop/x_0,y_0,w_9708,h_3770/fill/w_455,h_179,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo.png"
+      }
+    ],
+    "verified": false,
+    "source": "School submission via /add-school (2026-12-15); address and phone checked against the school website",
+    "last_checked": "2026-12-15",
+    "created_at": "2026-12-15T16:45:09.343337+00:00",
+    "updated_at": "2026-12-15T16:45:09.343337+00:00"
   }
 ]

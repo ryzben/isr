@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-28 — Fixes from the weekly website test (`fix/site-test-2026-12`)
+
+Source: the test of 2026-12-22 (13 failures). The blog search box was already removed on 2026-12-24; the other 12 are fixed here. No database changes. Design, wording and search are unchanged apart from what is listed.
+
+### Fixed
+- Grade filter: grades are read as ranges, so "PreK–12" counts as elementary, middle and high. Middle school lists 49 of the 58 schools instead of 18, elementary 52 instead of 51 (VPK–12 was missed), high school 35 as before. Schools with no grades still show under no level. Rules and wordings: `gradeRanges` in `assets/school-core.js`, `tests/site-test-fixes.test.mjs`.
+- Database outage: `data/schools.json` (the copy used only while Supabase is down) had 29 of 58 schools. It is up to date, and every Vercel build now refreshes it. A school, state or city that the copy doesn't have is reported as "temporarily unavailable" (503), never as "not found" (404).
+- Write a review: star ratings and choice pills work with the keyboard, with a visible focus. The right arrow adds a star. Submitting without a rating now says so. The "This is about" choices on `/contact` had the same problem.
+- Phones, school profile: long values (programs, email addresses) wrap instead of making the page scroll sideways, and the "Is this your school?" box puts its button under the text.
+- Phones, directory: the Save heart sits under the picture instead of covering the logo or initials.
+- Link previews: `claim`, `compare`, `jobs`, `membership`, `post-a-job`, `signin` and `signup` have full preview tags. The preview image is now a PNG (`assets/og-image.png`, same content as the SVG, 1200x630), because Facebook, LinkedIn and X don't show SVG.
+- Search engines: `/compare` and `/membership` are in the sitemap; `/signin` and `/signup` are `noindex`.
+- Privacy policy: removed the two mentions of the prayer-times widget and the Aladhan API, which the site no longer uses. "Last updated" is December 28, 2026.
+- Headings: no page skips a level. Sizes and styles are unchanged.
+- Compare box on school profiles: the search field has a name for screen readers and a visible focus.
+
 ## 2026-12-24 — Database changes made by hand (old values kept here so they can be undone)
 
 School records in Supabase `public.schools`, old value → new value:

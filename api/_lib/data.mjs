@@ -18,7 +18,9 @@ async function getJson(url, headers = {}) {
 const supabaseHeaders = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` };
 
 // Supabase first; if it is unreachable, the static copy shipped with the site
-// (/data/schools.json). Throws only if both fail.
+// (/data/schools.json, refreshed on every build by scripts/generate-seo-pages.mjs).
+// Throws only if both fail, or if the copy can't answer the question: it is as old
+// as the last build, so a school missing from it is "unknown", never "not found".
 async function withFallback(fromSupabase, fromStatic, host) {
   try {
     return await fromSupabase();
@@ -40,7 +42,8 @@ export async function fetchSchool(slug, host) {
     },
     (rows) => {
       const row = rows.find((s) => s.id === slug);
-      return row ? normalizeSchool(row) : null;
+      if (!row) throw new Error(`"${slug}" is not in the static copy, which may be older than the listing`);
+      return normalizeSchool(row);
     },
     host,
   );
@@ -71,11 +74,13 @@ export async function fetchSchoolReviews(schoolId) {
   }
 }
 
+// The list carries `fromStaticCopy: true` when it came from the static copy, so
+// callers don't report a page as "not found" on the strength of an older list.
 export async function fetchAllSchools(host) {
   return withFallback(
     async () => (await getJson(`${SUPABASE_URL}/rest/v1/schools?select=*&order=name.asc`, supabaseHeaders))
       .map(normalizeSchool),
-    (rows) => rows.map(normalizeSchool),
+    (rows) => Object.assign(rows.map(normalizeSchool), { fromStaticCopy: true }),
     host,
   );
 }
