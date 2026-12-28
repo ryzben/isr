@@ -3,7 +3,7 @@
 // <body data-ssr="ok">. Then this file only keeps the hero's City list in step
 // with the chosen State. If the server couldn't load data (data-ssr="failed"),
 // it tries once here with the same shared code (assets/school-core.js).
-import { getSchools, getReviewRatings } from "./schools-data.js?v=4a9d16e10b";
+import { getSchools, getReviewRatings } from "./schools-data.js?v=3947510838";
 
 const CORE = globalThis.ISR_CORE;
 

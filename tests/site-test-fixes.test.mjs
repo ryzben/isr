@@ -162,3 +162,16 @@ test("no page skips a heading level", () => {
     assertHeadings(renderProfileBody(renderProfilePage(s, read("templates/school.html")), s, { reviews: [review], all: SCHOOLS }), s.id);
   }
 });
+
+// ---------- Finalize round 1 (2026-12-28) ----------
+test("zip search: matches the zip in the address, never a house number", () => {
+  const list = [
+    { id: "a", name: "A", address: "10917 N. 56th Street, Temple Terrace, FL 33617" },
+    { id: "b", name: "B", address: "33617 Main St, Houston, TX 77083-1200 (Southwest campus)" },
+    { id: "c", name: "C", address: null },
+  ];
+  const ids = (q) => core.filter(list, { q }).map((s) => s.id).join();
+  assert.equal(ids("33617"), "a");
+  assert.equal(ids(" 77083 "), "b");
+  assert.equal(ids("10917"), "");
+});

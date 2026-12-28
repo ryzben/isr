@@ -640,7 +640,7 @@
   else document.getElementById('schoolPicker').hidden = false;
   if (schoolId) restoreDraft();
 
-  import('/assets/schools-data.js?v=4a9d16e10b').then(async (data) => {
+  import('/assets/schools-data.js?v=3947510838').then(async (data) => {
     const schools = await data.getSchools();
     const view = (s) => ({ id: s.id, name: s.name, city: s.city, state: s.state, initials: data.schoolInitials(s.name) });
     const current = schools.find((s) => s.id === schoolId);

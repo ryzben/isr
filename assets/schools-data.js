@@ -6,7 +6,7 @@
 
 import "./feature-flags.js?v=a039ecc3c5";
 import "./us-states.js?v=cbd2d86a2a";
-import "./school-core.js?v=d2c6f2e302";
+import "./school-core.js?v=b8f3a0ca72";
 
 // Shared with the server (api/ functions): one implementation of counts,
 // filtering, status and wording. See assets/school-core.js.
