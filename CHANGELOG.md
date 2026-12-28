@@ -2,7 +2,7 @@
 
 ## 2026-12-28 — Fixes from the weekly website test (`fix/site-test-2026-12`)
 
-Source: the test of 2026-12-22 (13 failures). The blog search box was already removed on 2026-12-24; the other 12 are fixed here. No database changes. Design, wording and search are unchanged apart from what is listed.
+Source: the test of 2026-12-22 (13 failures). The blog search box was already removed on 2026-12-24; the other 12 are fixed here. Design, wording and search are unchanged apart from what is listed.
 
 ### Fixed
 - Grade filter: grades are read as ranges, so "PreK–12" counts as elementary, middle and high. Middle school lists 49 of the 58 schools instead of 18, elementary 52 instead of 51 (VPK–12 was missed), high school 35 as before. Schools with no grades still show under no level. Rules and wordings: `gradeRanges` in `assets/school-core.js`, `tests/site-test-fixes.test.mjs`.
@@ -15,6 +15,12 @@ Source: the test of 2026-12-22 (13 failures). The blog search box was already re
 - Privacy policy: removed the two mentions of the prayer-times widget and the Aladhan API, which the site no longer uses. "Last updated" is December 28, 2026.
 - Headings: no page skips a level. Sizes and styles are unchanged.
 - Compare box on school profiles: the search field has a name for screen readers and a visible focus.
+
+### Database changes made by hand the same day
+Source: each school's own website, read on 2026-12-28.
+- `rappahannock-islamic-school-of-excellence`: phone (was empty) → (703) 493-0805
+- `harmony-academy`: email (was empty) → admin@harmonyma.org
+- `noorwood-academy`: email → nowa.admin@noorwood.org (was a staff member's personal address, not repeated here)
 
 ## 2026-12-24 — Database changes made by hand (old values kept here so they can be undone)
 
