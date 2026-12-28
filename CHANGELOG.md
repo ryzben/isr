@@ -10,6 +10,21 @@
 ### Added
 - New review alert: when a parent submits a review, we get an email with the school and the rating (Formspree, same as new jobs). The review text, name and email are not sent.
 
+### Database changes made by hand the same day (approved by AB)
+Source: each school's own website, read on 2026-12-28. Address and phone were empty unless an old value is shown.
+- `al-arqam-islamic-school`: 6990 65th St, Sacramento, CA 95823; (916) 391-3333
+- `al-ghazaly-school`: city Wayne → Fairfield; address 970 Black Oak Ridge Rd, Wayne, NJ 07470 → 369 Passaic Avenue, Fairfield, NJ 07004; phone (862) 377-0876
+- `al-iman-school`: 8989 Van Wyck Expy, Jamaica, NY 11435 (town and zip from public school directories); (718) 297-6522; website (was empty) https://al-imanschool.org
+- `arqams-academy`: 2401 5th St S, St. Petersburg, FL 33705
+- `brighter-horizons-academy`: 3145 Stars Dr, Garland, TX 75044; (972) 675-2062
+- `granada-islamic-school`: 3003 Scott Blvd, Santa Clara, CA 95054; (408) 980-1161
+- `islamic-school-of-columbia-mo`: address 408 Locust St, Columbia, MO → 408 Locust St, Columbia, MO 65201; phone (573) 442-1556
+- `new-horizon-school-pasadena`: 651 N. Orange Grove Blvd, Pasadena, CA 91103; (626) 795-5186
+- `noor-ul-iman-school`: 4137 Route 1 South, Monmouth Junction, NJ 08852; (732) 329-1800
+- `razi-school`: 55-11 Queens Blvd, Woodside, NY 11377; (718) 779-0711
+- `rising-star-academy`: 4613 Cottage Place, Union City, NJ 07087
+- `source` and `source_url` were filled in for the nine of these that had none.
+
 ## 2026-12-28 — Fixes from the weekly website test (`fix/site-test-2026-12`)
 
 Source: the test of 2026-12-22 (13 failures). The blog search box was already removed on 2026-12-24; the other 12 are fixed here. Design, wording and search are unchanged apart from what is listed.
