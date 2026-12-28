@@ -640,7 +640,7 @@
   else document.getElementById('schoolPicker').hidden = false;
   if (schoolId) restoreDraft();
 
-  import('/assets/schools-data.js?v=4a9d16e10b').then(async (data) => {
+  import('/assets/schools-data.js?v=3947510838').then(async (data) => {
     const schools = await data.getSchools();
     const view = (s) => ({ id: s.id, name: s.name, city: s.city, state: s.state, initials: data.schoolInitials(s.name) });
     const current = schools.find((s) => s.id === schoolId);
@@ -765,6 +765,19 @@
 
     if (res.ok) {
       clearDraft();
+      // Tell the team a review is waiting. The review is already saved, so a failure here
+      // must not reach the parent. No review text, name or email is sent.
+      fetch('https://formspree.io/f/mjglvggk', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: 'New review to check on Islamic School Review',
+          school: schoolId,
+          rating: `${rating} of 5`,
+          next_step: 'Open https://www.islamicschoolreview.com/admin and choose the Reviews tab.',
+        }),
+      }).catch(() => {});
       // Reviews are moderated, so say so on the page they return to (shown by site-chrome.js).
       try { sessionStorage.setItem('isr_flash', 'Thank you! Your review was submitted and will appear once it has been approved.'); } catch {}
       location.href = returnPath();

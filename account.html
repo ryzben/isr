@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>My account — Islamic School Review</title>
-  <meta name="description" content="Your Islamic School Review dashboard — saved schools, reviews you've written, inquiries you've sent, and account settings." />
+  <meta name="description" content="Your Islamic School Review dashboard — saved schools, reviews you've written, and account settings." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://www.islamicschoolreview.com/account" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -13,11 +13,11 @@
   <meta property="og:site_name" content="Islamic School Review" />
   <meta property="og:url" content="https://www.islamicschoolreview.com/account" />
   <meta property="og:title" content="My account — Islamic School Review" />
-  <meta property="og:description" content="Manage your saved schools, reviews, inquiries, and settings." />
+  <meta property="og:description" content="Manage your saved schools, reviews, and settings." />
   <meta property="og:image" content="https://www.islamicschoolreview.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="My account — Islamic School Review" />
-  <meta name="twitter:description" content="Manage your saved schools, reviews, inquiries, and settings." />
+  <meta name="twitter:description" content="Manage your saved schools, reviews, and settings." />
   <meta name="twitter:image" content="https://www.islamicschoolreview.com/assets/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -309,70 +309,6 @@
     .status-chip--draft { background: #E0E7FF; color: #3730A3; }
     .status-chip--closed { background: #F3F4F6; color: #4B5563; }
 
-    /* ========== Inquiries ========== */
-    .inquiry-item {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 18px 22px;
-      margin-bottom: 12px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 18px;
-      align-items: center;
-    }
-    .inquiry-item__head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-    .inquiry-item__mark {
-      width: 36px; height: 36px;
-      border-radius: 8px;
-      display: grid; place-items: center;
-      color: #fff;
-      font-family: var(--font-serif);
-      font-weight: 600;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-    }
-    .inquiry-item__mark--af { background: linear-gradient(135deg, var(--primary) 0%, #1d7a4e 100%); }
-    .inquiry-item__mark--my { background: linear-gradient(135deg, #3e5e48 0%, #5a8666 100%); }
-    .inquiry-item__mark--ti { background: linear-gradient(135deg, #2d4a5e 0%, #467089 100%); }
-    .inquiry-item h3 {
-      font-family: var(--font-sans);
-      font-size: 0.98rem;
-      font-weight: 600;
-      margin: 0 0 2px;
-    }
-    .inquiry-item h3 a { color: var(--ink); text-decoration: none; }
-    .inquiry-item h3 a:hover { color: var(--primary); }
-    .inquiry-item__sub {
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      margin: 0;
-    }
-    .inquiry-item__body {
-      font-size: 0.9rem;
-      color: var(--ink-soft);
-      margin: 0 0 4px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .inquiry-item__date {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .inquiry-item__right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
-
     /* ========== Settings ========== */
     .settings-layout {
       display: grid;
@@ -517,8 +453,6 @@
       .settings-side { position: static; }
       .settings-side ul { flex-direction: row; flex-wrap: wrap; gap: 6px; }
       .settings-row { grid-template-columns: 1fr; gap: 8px; }
-      .inquiry-item { grid-template-columns: 1fr; }
-      .inquiry-item__right { flex-direction: row; align-items: center; }
     }
   </style>
 </head>
@@ -570,7 +504,7 @@
       <div class="panel-header">
         <div>
           <h2>Saved schools</h2>
-          <p>Your shortlist. Open a school to read reviews, request info, or remove it.</p>
+          <p>Your shortlist. Open a school to read reviews or remove it.</p>
         </div>
         <div style="display:flex; gap:10px;">
           <a href="compare" class="btn btn--ghost btn--sm">Compare selected</a>
@@ -607,21 +541,6 @@
           <p>Share your family's experience to help other parents make informed decisions.</p>
           <a href="write-review" class="btn btn--primary btn--sm">Write a review</a>
         </div>
-      </div>
-    </div>
-
-    <!-- INQUIRIES - Coming Soon -->
-    <div class="panel" id="panel-inquiries" role="tabpanel">
-      <div class="panel-header">
-        <div>
-          <h2>Inquiries</h2>
-          <p>School inquiry functionality is coming soon.</p>
-        </div>
-      </div>
-      <div class="empty-state">
-        <div class="empty-state__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
-        <h3>Coming soon</h3>
-        <p>Direct messaging with schools is in development. For now, use the contact forms on individual school pages.</p>
       </div>
     </div>
 
@@ -734,7 +653,7 @@
 
           <div class="settings-card danger-zone" id="danger">
             <h3>Close account</h3>
-            <p class="helper" style="color:#991B1B;">Permanently deletes your account, reviews, inquiries, and saved schools. This cannot be undone.</p>
+            <p class="helper" style="color:#991B1B;">Sends us a request to delete your account, reviews and saved schools. We do it by hand, and it cannot be undone.</p>
             <button class="btn--danger" type="button" id="closeAccountBtn">Close my account</button>
             <p id="closeAccountMsg" class="small" style="margin:10px 0 0;"></p>
           </div>
@@ -1138,7 +1057,7 @@
     });
     // open from hash
     var h = (location.hash || '').replace('#', '');
-    if (['saved','reviews','inquiries','settings'].indexOf(h) !== -1) activate(h);
+    if (['saved','reviews','settings'].indexOf(h) !== -1) activate(h);
 
     // Settings side-nav in-page scroll highlight (passive)
     document.querySelectorAll('.settings-side a').forEach(function(a) {

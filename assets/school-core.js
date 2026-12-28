@@ -160,6 +160,11 @@
     if (!band) return true;
     return gradeRanges(s.grades).some(function (r) { return r[0] <= band[1] && r[1] >= band[0]; });
   }
+  // "5500 Main St, Dallas, TX 75001-1234" -> "75001"; "" when the address has none.
+  function zipOf(s) {
+    var m = String((s && s.address) || "").match(/\b(\d{5})(?:-\d{4})?\s*(?:,?\s*(?:USA?|United States))?\s*(?:\([^)]*\))?\s*$/i);
+    return m ? m[1] : "";
+  }
   function filter(schools, c) {
     c = c || {};
     var q = String(c.q || "").trim().toLowerCase();
@@ -171,6 +176,9 @@
       if (city && String(s.city || "").toLowerCase() !== city) return false;
       if (!matchesGrade(s, grade)) return false;
       if (q) {
+        // Five digits = a zip code: match the zip at the end of the address,
+        // never a house number.
+        if (/^\d{5}$/.test(q)) return zipOf(s) === q;
         var hay = [s.name, s.city, s.state, s.description, s.grades].filter(Boolean).join(" ").toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }

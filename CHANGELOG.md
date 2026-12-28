@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-28 — Finalize round 1: quick fixes (`fix/finalize-1`)
+
+### Fixed
+- Search: a five-digit zip code finds the schools with that zip in their address (`zipOf` in `assets/school-core.js`). It never matches a house number.
+- Wording: "in preview" and "free during preview" are gone from sign in, sign up, the homepage and school profiles.
+- Account: removed the hidden "Inquiries: coming soon" panel. "Close account" now says it sends us a request, which is what it does.
+
+### Added
+- New review alert: when a parent submits a review, we get an email with the school and the rating (Formspree, same as new jobs). The review text, name and email are not sent.
+
 ## 2026-12-28 — Fixes from the weekly website test (`fix/site-test-2026-12`)
 
 Source: the test of 2026-12-22 (13 failures). The blog search box was already removed on 2026-12-24; the other 12 are fixed here. Design, wording and search are unchanged apart from what is listed.
